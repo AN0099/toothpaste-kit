@@ -59,6 +59,12 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 ### Fixed
 
+- `scripts/reorient` runs its Python with `-I`, so a `json.py` in the working directory no
+  longer runs in place of the module; reads `origin/HEAD` as the pointer it is, so a cloned
+  inbox no longer reports each note twice, once under a branch named `origin`; and names a
+  queue that parses but is not a list of task objects, where it stopped with a traceback and
+  dropped the FLAG and STANDING lines. Its selftest gains rows for each, for both refusals that
+  exit 2, `--fetch`, the remote level, the default ROOT and the lines no plant reached.
 - The quickstart explains how to load the workspace config and request a skill directly in
   another harness, with a separate Claude Code slash command discovery check. Fixes #168.
 - `docs/quickstart.md` step 1 links a reader with an existing clone or another folder to the
