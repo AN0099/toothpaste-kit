@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v2
+
+The description says what the skill is not, pointing to `working-preferences` for the base rules,
+and is shortened to fit the description gate. No change to the procedure.
+
 ## v1 (split from working-preferences)
 
 Created when `working-preferences` v8 was split in two. That file holds the general behavior every

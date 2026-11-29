@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v4
+
+The Scope Pointer says the partial count resets at `session-close`'s close heading, read by
+`scripts/reorient`. No change to the procedure.
+
 ## v3
 
 The task queue may hold **self-checked, awaiting independent verification**, with a dated note

@@ -1,6 +1,12 @@
 # CHANGELOG
 
-## Unreleased
+## v5
+
+Phase 4 asks at most three questions, `Q1` to `Q3`, as `working-preferences` sets, and the Scope
+Pointer says so. The Scope Pointer names `daily-review`, `orient` and `monthly-review`,
+which each name this skill. No other change to the procedure.
+
+## v4
 
 - **Phase 3's ranked todos end with a one-line challenge to the top item:** whether it moves the goal the standing files state or is comfortable busywork, offering the harder item as a candidate in the last Phase 4 question if so.
 

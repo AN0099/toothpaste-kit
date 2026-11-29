@@ -1,6 +1,11 @@
 # CHANGELOG
 
-## Unreleased
+## v7
+
+The Scope Pointer names `jot` and `orient`, which both define themselves against this skill.
+No change to the procedure.
+
+## v6
 
 - Documented a first-run smoke test and direct user requests in harnesses without slash commands. Part of #168.
 - **Corrections, and findings that should change behaviour, end with a "So next time:" line** naming the changed behaviour, so the log carries the lesson and not only the event.

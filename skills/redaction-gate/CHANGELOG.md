@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v6
+
+The description says the gate reports, never sends or clears, and does not cover inbound content.
+The opening section is `# When to Use`. No change to the procedure.
+
 ## v5
 
 Step 1 no longer points at a handoff file in a tree the kit does not ship for the inbound-direction

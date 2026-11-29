@@ -10,7 +10,7 @@ Paired transformations, one per pattern category in `structural-patterns.md` and
 ## Negative Listing
 
 **Before:** "This isn't a workaround. It isn't a patch. It's a redesign."
-**After:** "This is a redesign, not a patch applied on top of the existing architecture."
+**After:** "This is a redesign of the existing architecture."
 
 ## Dramatic Fragmentation
 

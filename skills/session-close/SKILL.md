@@ -1,10 +1,10 @@
 ---
 name: session-close
-description: Run the end-of-session capture procedure. Sweeps the session for reasoning, decisions, and near misses that exist nowhere on disk, then updates the standing files your manifest lists. Invoke before ending any working session.
+description: Run the end-of-session capture procedure. Sweeps the session for reasoning, decisions, and near misses that exist nowhere on disk, then updates the standing files your manifest lists. Invoke before ending any working session. Not session-log.
 disable-model-invocation: true
 ---
 
-# Session Close
+# When to Use
 
 **Adapting this skill:** filenames below name roles rather than literal paths.
 `docs/standing-documents.md` describes the document set, what each file does, and
@@ -52,6 +52,11 @@ your `CLAUDE.md` names, or to the appropriate sensitivity tier.
 names no provenance layer, stop and ask rather than picking a path. Human-facing
 material (README, CONTRIBUTING, project state, skill files) goes to the repo,
 lean and without archaeology. Never mix the two in one file.
+
+Head the entry this procedure appends to the day's capture file
+`## HH:MM session-close run`, time from `date`; `scripts/reorient` reads that
+heading as the close, and partials before it stop counting
+(`docs/partial-captures.md`).
 
 When a sweep in this phase means searching for references by name, drive the walk
 yourself as phase 3 does. A bare recursive grep may honor ignore files, which
@@ -174,6 +179,9 @@ the close is theirs, and the report does not ask for it.
 - `session-log`: the cheap mid-session counterpart, for the compaction boundary. It records
   decisions and findings and touches nothing else, so a log written there does not discharge
   this procedure.
+- `jot` and `touch`: the agent-callable partials (`docs/partial-captures.md`). They record
+  reasoning and single facts between closes, and no number of them discharges this procedure. A
+  wrong line a touch finds is left as an open-threads finding for this procedure to fix.
 - `daily-dashboard`: the other half of this loop, run at the start of a session
   rather than the end. It reads back what this procedure writes and checks it
   against the working trees instead of trusting it. Anything it finds unrecorded

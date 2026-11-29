@@ -99,6 +99,10 @@ this skill turns into a second copy of that one.
   a log written here does not discharge it.
 - `daily-dashboard`: the start-of-session half of the loop. It reads the standing files, which this
   skill never writes to, so a log captured here reaches the next day only through `session-close`.
+- `jot`: the agent-run micro-capture for a clean boundary, into the same day's file. A jot does not
+  satisfy this skill; near compaction, run this instead.
+- `orient`: the read half of the same boundary. It reports where the work stands and writes nothing;
+  this records why.
 - `document-standards`: does not apply. This file is provenance for agents, not a generated document
   for a reader, and the two layers are never mixed in one file.
 

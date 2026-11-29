@@ -51,8 +51,9 @@ missing or doubled anchor fails loudly instead of writing in the wrong place.
 
 # Scope Pointer
 
-- `session-close`: the full update of every standing file, with the sweep and the checks. It resets
-  the partial count, and a stack of touches does not discharge it.
+- `session-close`: the full update of every standing file, with the sweep and the checks. Its close
+  heading is where `scripts/reorient` resets the partial count, and a stack of touches does not
+  discharge it.
 - `jot`: the other partial. It records reasoning; this records facts.
 - `daily-dashboard`: reads the standing files and checks them against the tree, so a touch that got
   a fact wrong is caught there if not before.

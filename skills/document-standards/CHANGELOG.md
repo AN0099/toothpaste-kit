@@ -1,6 +1,12 @@
 # CHANGELOG
 
-## Unreleased
+## v9
+
+The Negative Listing example's "After" line drops its rhetorical contrast, under the narrowed rule
+in `working-preferences`. The Buzzword Cleanup example stays: its contrast rules out a
+real misreading. No change to the procedure.
+
+## v8
 
 - **Fourteen patterns adapted from blader/humanizer v4.0.0 (MIT)** in a new section of `references/structural-patterns.md`, each one the existing sections did not cover: sayings that sound deep, arguing with no one, hyphenated pairs, shallow -ing phrases, borrowed authority, avoiding is/are/has, bold as decoration, decorative headings, curly quotes, chatbot residue, knowledge-limit disclaimers, a heading echoed in the first sentence, writing about the document, and re-explaining what the reader knows. With humanizer's "when not to act" exceptions, in a section of their own that covers every pattern the file adds.
 - **The pre-flight checklist gains a facts-unchanged check** for any rewrite done for style, also from humanizer. The completion block is now eight entries. The check counts hedges and scope as facts, since a dropped qualifier turns a local claim into a general one (adapted from leiverkus/research-superpowers).

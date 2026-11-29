@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## v10
+
+The description names `session-log` as what this is not. The opening section is `# When
+to Use`. The Scope Pointer names `jot` and `touch`, which hand this procedure work.
+The close now says to head its capture entry `## HH:MM session-close run`, the heading
+`scripts/reorient` reads as the close.
+
 ## v9
 
 Phase 4 ends the report on what was done and what is still open, each stated plainly, and drops

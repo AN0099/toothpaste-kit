@@ -1,10 +1,10 @@
 ---
 name: redaction-gate
-description: Pre-publish redaction pass before content crosses a sensitivity tier outward (vendor API call, Git commit, repomix pack, cross-account handoff). Checks candidate output against the local restricted corpus.
+description: Pre-publish redaction pass before content crosses a sensitivity tier outward (vendor API call, Git commit, repomix pack, cross-account handoff), against the local restricted corpus. Reports; never sends or clears. Not inbound.
 disable-model-invocation: true
 ---
 
-# Redaction Gate
+# When to Use
 
 **Adapting this skill:** filenames below name roles in a document set rather than
 literal paths. `docs/standing-documents.md` describes that set, what each file

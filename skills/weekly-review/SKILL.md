@@ -61,8 +61,10 @@ not write anything yet.** A step with nothing to propose is one line saying so.
 
 ## Phase 3: Ask, then stop
 
-Chat output, not a document. End with questions: one per step that has proposals, each accepting
-that step's table as written, and the person answers exceptions by task ID in prose. Then stop.
+Chat output, not a document. End with questions, at most three, as `working-preferences`' Questions
+and Answers sets: one per step that has proposals, each accepting that step's table as written, and
+where all four steps have proposals, steps 1 and 2 share one question, since both answer with lane
+moves. The person answers exceptions by task ID in prose. Then stop.
 
 ## Phase 4: After the answers
 
