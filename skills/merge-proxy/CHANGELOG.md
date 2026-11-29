@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v4
+
+The description points to `session-close` for recording the grant's use, and is shortened to fit the
+description gate. No change to the procedure.
+
 ## v3
 
 The list of what stays reserved to a person names the repository's own rules in place of one desk's

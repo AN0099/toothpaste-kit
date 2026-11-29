@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v3
+
+The Scope Pointer says the partial count resets at `session-close`'s close heading, read by
+`scripts/reorient`. No change to the procedure.
+
 ## v2
 
 The frontmatter description is shortened to fit the description gate (pull request #63). No change

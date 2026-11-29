@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v4
+
+Phase 3 ends with at most three questions, as `working-preferences` sets; where all four steps have
+proposals, steps 1 and 2 share one. No change to the procedure.
+
 ## v3
 
 The frontmatter description is shortened to fit the description gate (pull request #63). No change

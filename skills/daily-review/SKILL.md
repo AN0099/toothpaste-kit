@@ -73,9 +73,11 @@ Keep each table to the tasks the step moves. A step with nothing to propose is o
 
 ## Phase 3: Ask, then stop
 
-Chat output, not a document: the dashboard's phase 0 applies here too. End with questions. One per
-step that has proposals, each accepting that step's table as written; the person answers exceptions
-by task ID in prose. Then stop.
+Chat output, not a document: the dashboard's phase 0 applies here too. End with at most three
+questions, in the form `working-preferences` Questions and Answers gives. Where three or fewer steps
+have proposals, ask one per step, each accepting that step's table as written; where more do, the
+first question accepts every remaining table as written and the others take the steps the person is
+most likely to change. The person answers exceptions by task ID in prose. Then stop.
 
 ## Phase 4: After the answers
 

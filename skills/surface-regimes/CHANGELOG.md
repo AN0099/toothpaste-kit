@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v7
+
+The description says the skill does not define the mechanics it gates. The opening
+section is `# When to Use`, with a first paragraph saying which sessions it applies to.
+No change to the procedure.
+
 ## v6
 
 Names the question block where it said "Q1-3 follow-up questions", since `working-preferences` v8 asks

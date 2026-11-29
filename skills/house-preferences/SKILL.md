@@ -1,6 +1,6 @@
 ---
 name: house-preferences
-description: The maintainer's own opinions layered on working-preferences; role framing, how one operator's messages are structured, reply cost, and the reasons behind the brevity code and context cadence. Optional; scripts/link-skills.sh --base leaves it out.
+description: The maintainer's own opinions layered on working-preferences; role framing, message structure, reply cost, the reasons behind the brevity code and context cadence. Optional; link-skills.sh --base omits it. Not the base rules (working-preferences).
 ---
 
 # Scope

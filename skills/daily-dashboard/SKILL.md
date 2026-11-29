@@ -53,7 +53,7 @@ In this order, and do not reorder them by what seems interesting.
 
 ## Phase 4: End with questions, and stop
 
-Close with numbered questions, `Q1` onward. Take no action on any of them. The first asks whether to run the carry-over sequence; the last asks which item is today's actual work. Then stop.
+Close with numbered questions, `Q1` to `Q3` at most, in the form `working-preferences` Questions and Answers gives. Take no action on any of them. The first asks whether to run the carry-over sequence; the last asks which item is today's actual work. Then stop.
 
 This is the phase the skill exists for. A dashboard that slides into doing the work has chosen the day's priority for the human, using a ranking it invented four paragraphs earlier. `disable-model-invocation` is set for the same reason: an agent does not get to decide the day has started.
 
@@ -62,7 +62,10 @@ This is the phase the skill exists for. A dashboard that slides into doing the w
 - `session-close`: the other half of the loop, and the one that writes what this reads. Anything this skill finds unrecorded belongs to that procedure, not this one. Do not capture session residue here.
 - `session-log`: mid-session capture. It writes to the provenance layer only and never to the
   standing files this skill reads, so anything it captured reaches here only after a `session-close`.
-- `working-preferences`: source of truth for the command vocabulary and for the Q1 to Q3 question block that phase 4 extends.
+- `daily-review`: the board pass split out of this skill. It reads the task board, proposes moves and picks the Most Important Task; this skill shows state and moves no task. Run this one first when both are wanted.
+- `orient`: the cheap subset an agent may run after a compaction or handoff, answering only where things stand. It ranks nothing and does not discharge this skill.
+- `monthly-review`: the monthly pass over the task board, run after that week's `weekly-review`. It moves tasks on the person's word; this skill moves none.
+- `working-preferences`: source of truth for the command vocabulary and for the Q1 to Q3 question block that phase 4 uses, at most three questions.
 - `redaction-gate`: runs before content crosses a sensitivity boundary outward. This skill crosses none; it reads local state and reports in chat. If the day's work will cross one, that gate is a separate invocation.
 - `document-standards`: governs any document written as a result of the dashboard. It does not govern the dashboard itself, which is chat output, not a generated document.
 

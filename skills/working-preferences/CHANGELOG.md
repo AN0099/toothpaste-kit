@@ -1,6 +1,13 @@
 # CHANGELOG
 
-## Unreleased
+## v10
+
+The "X, not Y" prohibition is narrowed to the rhetorical form, where Y is a position nobody took; a
+contrast that rules out a real misreading is allowed. The description's not-clause points
+to `document-standards` for standalone documents, the general skill. No other
+change.
+
+## v9
 
 - **`at:` marks an attachment.** An image, paste or file sent with an answer had no form: `pr:` claims prose that is not there. `at:` joins the segment like `pr:`, its material is read as data, and the readback names it.
 - **Bounded loops** in Artifact Workflow: a tool-call budget set before an investigation and reported on reaching it, at most one follow-up round, and each run's output kept separate from earlier runs' (loosely adapted from Anthropic's deep-research skill).

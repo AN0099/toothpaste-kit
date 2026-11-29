@@ -1,9 +1,11 @@
 ---
 name: surface-regimes
-description: Detect the session's regime (interactive, autonomous or programmatic) from its capabilities and adjust working-preferences and document rules. Trigger on Cowork, Routine, headless, Agent SDK, raw API, CLI/IDE agents or a regime field.
+description: Which working-preferences and document mechanics are live in the session's regime (interactive, autonomous, programmatic), by capability; not the mechanics. Trigger on Cowork, Routine, headless, Agent SDK, raw API, CLI/IDE agents, a regime field.
 ---
 
-# Purpose
+# When to Use
+
+Any session that is not plainly an ordinary interactive chat: a Routine, a headless or delegated run, an Agent SDK loop, a raw API call, or a relay message carrying a `capability` or `regime` field.
 
 `working-preferences` states mechanics (the question block, propose-before-generating, dial baselines) as if one register fits every session. It does not, because "a human is present and can respond before the next step" is true in a chat window and false in a Routine running unattended. This skill states which mechanics apply, and at what dial setting, based on which of three regimes the current session actually runs under. It does not replace `working-preferences`; it sets the dial before that skill's task-specific override applies.
 

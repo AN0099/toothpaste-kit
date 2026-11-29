@@ -123,9 +123,10 @@ The changes up to 0.1.0. Each later release has its own section below, newest fi
 - A full-repo audit found six inaccuracies and fixed them. The largest: `commands` routed to
   sixteen per-command files that never existed in any commit. `README.md` still pointed at the
   pre-reorganization schema paths. `skill-discovery` counted the family as six skills.
-- `document-standards` went to v2. Two instructions in it could not be followed as written, and a
-  third case, a request too underspecified to generate against, had no rule at all. Found by
-  running the skill against live document tasks. See that skill's `CHANGELOG.md`.
+- `document-standards` went to v4 (labelled v2 at the time). Two instructions in it could not be
+  followed as written, and a third case, a request too underspecified to generate against, had
+  no rule at all. Found by running the skill against live document tasks. See that skill's
+  `CHANGELOG.md`.
 - The `lib-*` reference-library toolchain moved out of this repo. It served the maintainer's
   personal knowledge base rather than the kit, and now lives alongside that.
 - `README.md`, `CONTRIBUTING.md`, and `philosophy.md` were rewritten. The old versions carried
@@ -169,11 +170,9 @@ The changes up to 0.1.0. Each later release has its own section below, newest fi
 - Skill interfaces now have a deprecation rule (`docs/releasing.md`, Deprecation), and no
   interface change has cited it yet (TK-073). How a skill's revision relates to the kit version
   is stated in the same file, under Skill revisions (TK-072).
-- Three follow-ups left open by the 0.4.0 checks. Two lines of `scripts/reorient`'s mail
-  check have no selftest row, though its behavior there has not been shown wrong.
-  `weekly-review` does not record each chase in the task note, which `monthly-review` needs
-  in order to count them. `orient` names `scripts/reorient` by a path that exists only in a kit
-  clone, not in a workspace.
+- Two follow-ups left open by the 0.4.0 checks. Two lines of `scripts/reorient`'s mail check
+  have no selftest row, though its behavior there has not been shown wrong. `weekly-review` does
+  not record each chase in the task note, which `monthly-review` needs in order to count them.
 
 ## Security posture, and what is actually in place
 
@@ -488,9 +487,7 @@ What 0.7.0 added to 0.6.0, by pull request. `CHANGELOG.md` has the detail.
   it would require a written assignment from every individual holder, which is a formality today
   and a collection problem once outside contributors land.
 
-- Whether `skills/orient/` should ship a reference state tool or keep delegating. Delegating
-  keeps it portable and leaves an adopter with a skill whose first phase they must supply.
-- Whether `commands` should split, since the twenty-seven-command vocabulary has grown informal
+- Whether `commands` should split, since the twenty-eight-command vocabulary has grown informal
   extensions that were never audited against the original set.
 - Whether skills should declare version compatibility with each other, given how often they
   cross-reference by name.

@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v6
+
+Phase 3 ends with at most three questions, as `working-preferences` sets; where more than three
+steps have proposals, the first question accepts the remaining tables. No other change to
+the procedure.
+
 ## v5
 
 Step 5 orders Next as Do first, then Decide, in the board's order. It also said "within each
