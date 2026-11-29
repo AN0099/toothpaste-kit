@@ -1,13 +1,17 @@
 ---
 name: session-log
-description: Mid-session capture before compaction or handoff while work is unfinished; one append-only pass of decisions, corrections, questions and findings, no verification or standing-file updates. Does not replace or satisfy session-close.
+description: User-requested capture before compaction or handoff, or as a first-run smoke test; one append-only pass of decisions, corrections, questions and findings, no verification or standing-file updates. Does not replace or satisfy session-close.
 disable-model-invocation: true
 ---
 
 # When to Use
 
 Mid-session, when context is about to be compacted or handed to another agent and the work is not
-finished. Invoked by a person.
+finished. A first-run capture of a real setup decision is also a valid smoke test.
+
+Run only on an explicit user request. If the harness has no slash command for this skill, the
+request to run `session-log` invokes it by hand. Read and follow the workspace configuration
+before running the procedure.
 
 **Adapting this skill:** filenames below name roles rather than literal paths. `db` throughout means
 whatever your durable store is called. Substitute your own filenames freely.

@@ -1,9 +1,17 @@
 # CHANGELOG
 
-## v3
+## v4
 
 The Scope Pointer says the partial count resets at `session-close`'s close heading, read by
 `scripts/reorient`. No change to the procedure.
+
+## v3
+
+The task queue may hold **self-checked, awaiting independent verification**, with a dated note
+naming the claimant and pointing to the verification handoff in `docs/partial-captures.md`. "What
+it must not do" now allows recording a prior check result with its attribution, in place of never
+stating that one passed. When to Use says "at a clean boundary", as `docs/partial-captures.md`
+does. Part of #175.
 
 ## v2
 

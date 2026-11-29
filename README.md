@@ -124,6 +124,8 @@ The gates call these, and each runs on its own as well:
 
 `reorient [ROOT]` is the observing half of the `orient` skill: one screen of a workspace's state, git per repository, the newest capture and its partials, queues, flags and standing files found through the manifest, ending in a COVERAGE block. It reads its paths from the workspace's `CLAUDE.md` and manifest, so it names no desk. Mail is read only when `REORIENT_INBOX_REPO` is set. `--selftest` runs it on `examples/workspace/` and against planted positives, and a gate runs it.
 
+On other harnesses, run `reorient --portable [ROOT]` to skip the Claude Code user settings and shell process probes; the PIN and TASK lines say they were skipped.
+
 ### `orchestration/`
 
 The protocol for passing work between agents on different surfaces.

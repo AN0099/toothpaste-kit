@@ -14,6 +14,8 @@ short, and add a line only when something goes wrong twice.
 
 - No completion claim is fact until verified by someone other than the
   claimer. Self-audit is not verification.
+- Record work that passed your own checks as **self-checked, awaiting independent verification**.
+  Leave a rerunnable check in the verification handoff described by `touch`.
 - State a check's coverage, or it is not a check.
 - Verify a check against a planted positive before believing a clean
   result.

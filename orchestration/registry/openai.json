@@ -1,4 +1,41 @@
 {
   "vendor": "openai",
-  "surfaces": []
+  "surfaces": [
+    {
+      "id": "openai:codex-cli",
+      "display_name": "Codex CLI, interactive",
+      "capability": {
+        "interface": "conversational",
+        "autonomy": "redirectable",
+        "human_presence": "required",
+        "workspace": "local",
+        "tool_execution": "sandboxed",
+        "egress": "vendor-cloud",
+        "audit": "unknown"
+      },
+      "regime": "interactive-synchronous",
+      "confidence": "derived",
+      "verified_on": "2026-11-28",
+      "sources": [],
+      "notes": "Describes the interactive terminal session using a sandbox on a local workspace and OpenAI-hosted inference. The operator can redirect work during a turn. Audit coverage is unknown."
+    },
+    {
+      "id": "openai:chatgpt",
+      "display_name": "ChatGPT, interactive chat",
+      "capability": {
+        "interface": "conversational",
+        "autonomy": "none",
+        "human_presence": "required",
+        "workspace": "session",
+        "tool_execution": "sandboxed",
+        "egress": "vendor-cloud",
+        "audit": "unknown"
+      },
+      "regime": "interactive-synchronous",
+      "confidence": "derived",
+      "verified_on": "2026-11-28",
+      "sources": [],
+      "notes": "Describes the ordinary turn-based chat used for faculty consultations, with any tools running within the chat session. Audit coverage is unknown."
+    }
+  ]
 }

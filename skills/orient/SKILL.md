@@ -26,6 +26,8 @@ commands and reads all their output. This runs one.
 
 `~/toothpaste-kit` is the kit clone where `docs/quickstart.md` puts it, beside the workspace; put
 your own clone's path there. Where the tree has its own copy of the tool, run that copy instead.
+On another harness, run `~/toothpaste-kit/scripts/reorient --portable "$PWD"` instead, so the
+PIN and TASK lines say they were skipped.
 
 One command. Read its output. **Do not go looking for more.** It ends with a `COVERAGE` block
 naming what it read and what it deliberately did not; if something you need is outside that block,
