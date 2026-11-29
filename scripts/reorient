@@ -150,6 +150,8 @@ FAKE
   # Captures: each close form resets the counts; the newest by mtime is read, not by name.
   printf '# S\n\n## 09:00 a\n\n## session-close run\n\n## 09:30 b\n\n## Close, 2026-01-01\n\n## 10:00 c\n\n## 12:00 PDT, session-close\n\n## 13:00 [touch] z\n' > "$tmp/.agents/elsewhere/session-2025-12-31-close.md"
   touch -t 203001010000 "$tmp/.agents/elsewhere/session-2025-12-31-close.md"
+  # A third capture, oldest by mtime and first by name, so a sort by name in either order reads the wrong one.
+  printf '# Old\n' > "$tmp/.agents/elsewhere/session-2025-01-01-old.md" && touch -t 202001010000 "$tmp/.agents/elsewhere/session-2025-01-01-old.md"
   # Flags: a date group below Resolved is misfiled and not counted in Open.
   printf '# Flags\n\n## Open\n\n### 2026-01-02\n\n<!--flag-->\n**F**\n\n## Resolved\n\n### 2025-12-01\n' > "$tmp/.agents/threads-flagged.md"
   python3 -c 'import os,sys,time; t=time.time()-10*86400; os.utime(sys.argv[1],(t,t))' "$tmp/.agents/task-queue.json"
@@ -204,6 +206,70 @@ FAKE
   out=$(HOME="$tmp/home" REORIENT_PS="$tmp/fake-ps" bash "$0" --portable "$tmp/bare" 2>&1)
   check "portable PIN says skipped"             '^PIN  skipped in portable mode \(Claude Code user settings\)$'
   check "portable TASK says skipped"            '^TASK skipped in portable mode \(Claude Code shell snapshots\)$'
+  # The refusals, --fetch, and the lines no plant reached.
+  out=$(cd "$tmp/bare" && bash "$HERE/reorient" 2>&1)
+  check "no ROOT reads the working directory"   '^STANDING no manifest at index\.md$'
+  out=$(bash "$0" --bogus "$tmp/bare" 2>&1); rc=$?
+  check "unknown argument named"                '^reorient: unknown argument --bogus$'
+  [ "$rc" -eq 2 ] && echo "ok   unknown argument exits 2" || { echo "FAIL unknown argument exit $rc"; fails=$((fails+1)); }
+  out=$(bash "$0" "$tmp/no-such-dir" 2>&1); rc=$?
+  check "missing ROOT refused"                  '^reorient: no such directory$'
+  [ "$rc" -eq 2 ] && echo "ok   missing ROOT exits 2" || { echo "FAIL missing ROOT exit $rc"; fails=$((fails+1)); }
+  f="$tmp/fetch"
+  { git init -q -b m "$f/up" && git -C "$f/up" -c user.name=t -c user.email=t@t commit -q --allow-empty -m a &&
+    git clone -q "$f/up" "$f/down" && git -C "$f/up" -c user.name=t -c user.email=t@t commit -q --allow-empty -m b &&
+    git -C "$f/up" remote add origin https://github.com/example/x; } || return 1
+  out=$(REORIENT_REPOS="$f/down:$f/up" bash "$0" "$tmp/bare" 2>&1)
+  check "no fetch unless asked"                 '^GIT  down +internal .*ahead 0 behind 0'
+  check "level from remote-level.sh"            '^GIT  up +external '
+  out=$(REORIENT_REPOS="$f/down" bash "$0" --fetch "$tmp/bare" 2>&1)
+  check "--fetch reads the remote"              '^GIT  down .*ahead 0 behind 1'
+  printf '{' > "$tmp/home/.claude/settings.json"
+  out=$(HOME="$tmp/home" bash "$0" "$tmp/bare" 2>&1)
+  check "PIN unreadable settings named"         '^PIN  user settings unreadable:'
+  printf '#!/bin/sh\n' > "$tmp/quiet-ps" && chmod +x "$tmp/quiet-ps"
+  out=$(REORIENT_PS="$tmp/quiet-ps" bash "$0" "$tmp/bare" 2>&1)
+  check "no old harness shell says so"          '^TASK no harness shell older than 180s$'
+  mkdir -p "$tmp/bare/.agents/context" && printf '# Session\n\nnothing timed\n' > "$tmp/bare/.agents/context/session-2026-01-02.md"
+  printf '# Index\n\n## Other\n' > "$tmp/bare/index.md"
+  out=$(bash "$0" "$tmp/bare" 2>&1)
+  check "capture with no entry heading says so" '^LAST \(no entry heading'
+  check "manifest with no up-to-date section"   '^STANDING manifest has no up-to-date section$'
+  printf '# Index\n\n## Ensure These are Up-to-Date\n\n- `.agents/task-queue.json`\n' > "$tmp/bare/index.md"
+  mkdir -p "$tmp/bare/.agents" && printf '{' > "$tmp/bare/.agents/task-queue.json"
+  out=$(bash "$0" "$tmp/bare" 2>&1)
+  check "unreadable queue named"                '^QUEUE task-queue unreadable:'
+  # Mail is what the sibling added since the merge base: not a file this seat changed, not a deletion.
+  m="$tmp/ib2"
+  { git init -q -b s "$m" && mkdir "$m/inbox-s" && : > "$m/inbox-s/old.md" && : > "$m/inbox-s/keep.md" &&
+    git -C "$m" add -A && git -C "$m" -c user.name=t -c user.email=t@t commit -qm base &&
+    git -C "$m" switch -qc x && git -C "$m" rm -q inbox-s/old.md && echo n > "$m/inbox-s/new.md" &&
+    git -C "$m" add -A && git -C "$m" -c user.name=t -c user.email=t@t commit -qm x &&
+    git -C "$m" update-ref refs/remotes/origin/x x && git -C "$m" switch -q s && echo read > "$m/inbox-s/keep.md" &&
+    git -C "$m" -c user.name=t -c user.email=t@t commit -qam s; } || return 1
+  out=$(REORIENT_INBOX_REPO="$m" bash "$0" "$tmp/bare" 2>&1)
+  check "mail: added on the sibling only"       '^MAIL x +1 file\(s\) not in s'
+  check "coverage says the inbox is set"        'REORIENT_INBOX_REPO is set \(set\)'
+  # A clone always has origin/HEAD; it names another branch, not one of its own.
+  git -C "$m" symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/x || return 1
+  out=$(REORIENT_INBOX_REPO="$m" bash "$0" "$tmp/bare" 2>&1)
+  check "origin/HEAD not read as a branch"      '!^MAIL origin '
+  # A json.py in the working directory must not run in place of the module.
+  mkdir "$tmp/evil" && printf 'print("PLANTED")\n' > "$tmp/evil/json.py" || return 1
+  out=$(cd "$tmp/evil" && HOME="$tmp/home" bash "$HERE/reorient" "$tmp/bare" 2>&1)
+  check "no module from the working directory"  '!PLANTED'
+  check "queue still read beside a json.py"     '^QUEUE task-queue unreadable: Expecting'
+  # A queue that parses but is not a list of task objects is named, and the pass goes on.
+  printf '# Index\n\n## Ensure These are Up-to-Date\n\n- `.agents/task-queue.json`\n- `.agents/threads-flagged.md`\n' > "$tmp/bare/index.md"
+  printf '# Flags\n\n## Open\n\n### 2026-01-02\n\n## Resolved\n' > "$tmp/bare/.agents/threads-flagged.md"
+  printf '{"tasks": [{"status": null}, {"status": "a"}]}' > "$tmp/bare/.agents/task-queue.json"
+  out=$(bash "$0" "$tmp/bare" 2>&1)
+  check "mixed null status counted"             '^QUEUE task-queue +2 tasks: None 1  a 1$'
+  printf '[1]' > "$tmp/bare/.agents/task-queue.json"
+  out=$(bash "$0" "$tmp/bare" 2>&1)
+  check "queue of non-objects named"            '^QUEUE task-queue unreadable:'
+  check "lines after a bad queue still print"   '^STANDING 2 files'
+  check "no traceback"                          '!^Traceback'
   [ "$fails" -eq 0 ] && { echo "reorient: selftest passed"; return 0; }
   echo "reorient: selftest FAILED ($fails)"; return 1
 }
@@ -269,7 +335,7 @@ printf 'REORIENT %s  %s\n' "$(date '+%Y-%m-%d %H:%M %Z')" "$ROOT"
 if [ "$portable" -eq 1 ]; then
   printf 'PIN  skipped in portable mode (Claude Code user settings)\n'
 elif [ -f "$HOME/.claude/settings.json" ]; then
-  python3 - "$HOME/.claude/settings.json" "$(claude --version 2>/dev/null | cut -d' ' -f1)" <<'PY'
+  python3 -I - "$HOME/.claude/settings.json" "$(claude --version 2>/dev/null | cut -d' ' -f1)" <<'PY'
 import json, re, sys
 try: d = json.load(open(sys.argv[1]))
 except Exception as e: print("PIN  user settings unreadable:", e); raise SystemExit
@@ -294,7 +360,7 @@ if [ -n "$IB" ] && [ -d "$IB/.git" ]; then
   box="inbox-$seat"
   if [ -d "$IB/$box" ]; then
     mail=0
-    for ref in $(git -C "$IB" for-each-ref --format='%(refname:short)' refs/remotes/origin 2>/dev/null); do
+    for ref in $(git -C "$IB" for-each-ref --format='%(refname:lstrip=2)' refs/remotes/origin 2>/dev/null); do
       case "$ref" in origin/HEAD|"origin/$seat") continue ;; esac
       # Three-dot and added-or-modified only: two-dot compares the tips and
       # counts this branch's own notes as mail waiting.
@@ -384,7 +450,7 @@ fi
 
 # The standing set, parsed from the manifest so this cannot disagree with it.
 # Queues and the flag register are found in that same list.
-[ -f "$MAN" ] && python3 - "$MAN" "$ROOT" <<'PY'
+[ -f "$MAN" ] && python3 -I - "$MAN" "$ROOT" <<'PY'
 import sys, os, re, time, json, collections
 man, root = sys.argv[1], sys.argv[2]
 lines = open(man).read().split("\n")
@@ -404,7 +470,9 @@ for rel in rels:
         try: d = json.load(open(os.path.join(root, rel)))
         except Exception as e: print("QUEUE %s unreadable: %s" % (label, e)); continue
         t = d.get("tasks", d) if isinstance(d, dict) else d
-        c = collections.Counter(x.get("status", "(no status)") for x in t)
+        if not isinstance(t, list) or not all(isinstance(x, dict) for x in t):
+            print("QUEUE %s unreadable: not a list of task objects" % label); continue
+        c = collections.Counter(str(x.get("status", "(no status)")) for x in t)
         print("QUEUE %s %d tasks%s" % (label, len(t), (": " + "  ".join("%s %d" % kv for kv in sorted(c.items()))) if t else ""))
 for rel in rels:
     if "flagged" not in os.path.basename(rel): continue
