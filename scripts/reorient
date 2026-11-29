@@ -13,11 +13,12 @@
 # names what it read and what it did not, because a report that does not state
 # its scope reads as a clean result.
 #
-# Usage: reorient [--fetch] [--wide] [ROOT]
+# Usage: reorient [--fetch] [--wide] [--portable] [ROOT]
 #        reorient --selftest
 #   ROOT     the workspace; default the current directory
 #   --fetch  update remote refs first (network)
 #   --wide   name every changed file instead of the first three
+#   --portable  skip Claude Code user settings and shell process probes
 #
 # Paths come from the workspace itself, so nothing here names one desk:
 #   provenance layer  the `provenance layer is `PATH`` line in ROOT/CLAUDE.md,
@@ -200,16 +201,20 @@ FAKE
   printf '{"model": "claude-x-4", "env": {"DISABLE_AUTOUPDATER": "1"}}\n' > "$tmp/home/.claude/settings.json"
   out=$(HOME="$tmp/home" bash "$0" "$tmp/bare" 2>&1)
   check "PIN pinned, autoupdate off"            '^PIN  model claude-x-4 \(pinned\)  claude-code .*  autoupdate off$'
+  out=$(HOME="$tmp/home" REORIENT_PS="$tmp/fake-ps" bash "$0" --portable "$tmp/bare" 2>&1)
+  check "portable PIN says skipped"             '^PIN  skipped in portable mode \(Claude Code user settings\)$'
+  check "portable TASK says skipped"            '^TASK skipped in portable mode \(Claude Code shell snapshots\)$'
   [ "$fails" -eq 0 ] && { echo "reorient: selftest passed"; return 0; }
   echo "reorient: selftest FAILED ($fails)"; return 1
 }
 
-do_fetch=0; wide=0; ROOT=.
+do_fetch=0; wide=0; portable=0; ROOT=.
 for a in "$@"; do
   case "$a" in
     --selftest) selftest; exit $? ;;
     --fetch) do_fetch=1 ;;
     --wide)  wide=1 ;;
+    --portable) portable=1 ;;
     -*) printf 'reorient: unknown argument %s\n' "$a" >&2; exit 2 ;;
     *)  ROOT=$a ;;
   esac
@@ -261,7 +266,9 @@ printf 'REORIENT %s  %s\n' "$(date '+%Y-%m-%d %H:%M %Z')" "$ROOT"
 
 # Claude Code only: the model and harness version this seat asked for. Read
 # from the user settings file, so it is what was requested, not what runs.
-if [ -f "$HOME/.claude/settings.json" ]; then
+if [ "$portable" -eq 1 ]; then
+  printf 'PIN  skipped in portable mode (Claude Code user settings)\n'
+elif [ -f "$HOME/.claude/settings.json" ]; then
   python3 - "$HOME/.claude/settings.json" "$(claude --version 2>/dev/null | cut -d' ' -f1)" <<'PY'
 import json, re, sys
 try: d = json.load(open(sys.argv[1]))
@@ -311,7 +318,9 @@ fi
 FG=${REORIENT_FG_LIMIT:-180}
 PS=${REORIENT_PS:-ps}
 Q="'"
-if ! command -v "$PS" >/dev/null 2>&1; then
+if [ "$portable" -eq 1 ]; then
+  printf 'TASK skipped in portable mode (Claude Code shell snapshots)\n'
+elif ! command -v "$PS" >/dev/null 2>&1; then
   printf 'TASK not checked: %s not found, so harness shells were not read\n' "$PS"
 else
 chain=" $$ "
@@ -432,11 +441,11 @@ printf 'COVERAGE: git state for the workspace, projects/* and REORIENT_REPOS, wi
 printf '          the level scripts/remote-level.sh assigns, and a line naming\n'
 printf '          each of those paths that is not a repository; MAIL only when\n'
 printf '          REORIENT_INBOX_REPO is set%s, saying none or not read\n' "$([ -n "$IB" ] && printf ' (set)' || printf ' (unset, not read)')"
-printf '          rather than nothing; harness shells older\n'
-printf '          than the foreground limit (Claude Code only; elsewhere TASK finds\n'
-printf '          nothing and that is not a clean result; without ps it says not\n'
-printf '          checked); PIN (Claude Code user settings only, what was\n'
-printf '          asked for, not what runs); the newest capture and its partials;\n'
+printf '          rather than nothing; TASK (Claude Code shell snapshots older than the\n'
+printf '          foreground limit; elsewhere, without --portable, TASK finds nothing and\n'
+printf '          that is not a clean result; marked not checked without ps); PIN (Claude\n'
+printf '          Code user settings, what was asked for, not what runs); the newest\n'
+printf '          capture and its partials;\n'
 printf '          queues, flags and standing files found through the manifest.\n'
 printf '          Does not run any gate, verify any claim, judge whether a document\n'
 printf '          is current, or fetch unless asked. STANDING reads mtime, which says\n'

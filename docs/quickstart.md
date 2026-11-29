@@ -4,8 +4,9 @@ Six steps, in order, from nothing to a first session log on disk. Each step
 ends with what you should now see. If you see something else, stop there:
 the steps after it assume it worked.
 
-This page has one path and no options. Other ways to install, and what each
-part is for, are in [the installing guide](installing.md).
+Steps 1 through 4 set up the workspace. Steps 5 and 6 cover both an
+interactive Claude Code session and an agent running in another harness.
+[The installing guide](installing.md) covers other ways to install.
 
 ## What you will have at the end
 
@@ -18,19 +19,20 @@ happen.**
 
 ## 1. Check the prerequisites
 
-You need Claude Code, git, and a POSIX shell, on Linux. Claude Code
-needs a Claude account, which steps 5 and 6 use; install it from the
-[Claude Code setup guide](https://code.claude.com/docs/en/setup) if
-`claude --version` below finds nothing. Run:
+You need git, a POSIX shell on Linux, and an agent that can read and
+write files in the workspace. For the interactive Claude Code path, you
+also need a Claude account and Claude Code installed. Check with
+`claude --version`, and use the
+[Claude Code setup guide](https://code.claude.com/docs/en/setup) if the
+command is missing.
 
 ```sh
-claude --version
 git --version
 ls ~/toothpaste-kit ~/tpkit-workspace
 ```
 
-**You should now see** a version number from each of the first two, and
-`No such file or directory` for both paths in the third. If either path
+**You should now see** a git version number and
+`No such file or directory` for both paths. If either path
 exists, stop: the steps below create both, and this page does not cover
 installing over an existing copy. If you already have a clone, or must work
 in another folder, follow [the subsection after step 2](#if-you-already-have-a-clone-or-must-work-in-a-given-folder) instead.
@@ -105,7 +107,26 @@ the script links them only when given `--all`.
 Each skill is now a symlink into the clone, so updating the clone updates
 the skills.
 
-## 5. Start Claude Code in the workspace
+## 5. Load the workspace config
+
+Use the workspace from step 3 as the agent's working directory.
+
+### Other harnesses: Read the config explicitly
+
+Give the agent this request:
+
+```text
+Read CLAUDE.md from the workspace root and follow it as the workspace
+configuration for this session. Tell me where session logs go and which
+file lists the standing files.
+```
+
+**You should now see** the agent identify `.agents/context/` and
+`index.md` from the copied workspace config.
+
+### Claude Code only: Check slash command discovery
+
+Claude Code loads the workspace's `CLAUDE.md` when started here.
 
 ```sh
 cd ~/tpkit-workspace
@@ -123,25 +144,32 @@ way; none of the loop's skills starts on its own.
 ## 6. Run `session-log`
 
 `session-log` records the decisions and findings that a long
-conversation would otherwise lose, so it needs something to record.
-Type this as a message first:
+conversation would otherwise lose. A first-run capture with one decision
+is enough for a smoke test. Give the agent a decision to record:
 
 ```text
 We decided to keep the workspace at ~/tpkit-workspace, outside the kit's
 clone, so that updating the kit never touches our own files.
 ```
 
-Then type:
+In interactive Claude Code, type:
 
 ```text
 /session-log
 ```
 
-When it finishes, type this at the Claude Code prompt to list the folder:
+In another harness, explicitly request the skill by name. Ask the agent to
+read the linked skill file and follow its procedure by hand:
 
 ```text
-! ls .agents/context
+Run session-log for the decision above. Read
+.claude/skills/session-log/SKILL.md from the workspace root and follow
+its capture procedure using the workspace config you loaded in step 5.
 ```
+
+That direct request is the invocation. When the capture finishes, run
+`ls .agents/context` in a shell from the workspace root or ask the agent
+to list it. In Claude Code you can type `! ls .agents/context` at the prompt.
 
 **You should now see** one file named `session-` followed by today's date
 and a short slug, ending `.md`. It holds an entry headed with the time,
@@ -154,25 +182,28 @@ that yet: the installing guide's Hooks section installs the hook that does.
 
 The loop has two checkpoints, and you have passed the first.
 
-- **A first logged turn.** You typed `/session-log` after a decision, and it
+- **A first logged turn.** You requested `session-log` after a decision, and it
   appended an entry headed with the time to the day's
   `.agents/context/session-<date>-<slug>.md`. It does not close the session.
-- **A closed session.** You type `/session-close` at the end of a working
+- **A closed session.** You request `session-close` at the end of a working
   session. It sweeps the session for decisions, near misses, corrections,
   conventions, open questions and superseded material, writes that
   reasoning to `.agents/context/`, and updates the standing files `index.md`
   lists, moving each thread that closed from `.agents/threads-flagged.md` to
   `.agents/threads-resolved.md`.
 
-Type `/orient` when you return to a session, or after Claude Code compacts
+Request `orient` when you return to a session, or after the harness compacts
 the conversation. It runs `~/toothpaste-kit/scripts/reorient "$PWD"` from
 the workspace, which reports where the workspace stands and ends with a
 `COVERAGE` block naming what it read and what it deliberately did not.
+On another harness, run `~/toothpaste-kit/scripts/reorient --portable "$PWD"`
+instead, so the PIN and TASK lines say they were skipped.
 
-Type `/daily-dashboard` at the start of the next session; it reads those
-files back. [The installing guide](installing.md) covers updating and
-removing the kit, installing for every project instead of one, hooks, and
-what to read next.
+Request `daily-dashboard` at the start of the next session to read those
+files back. Use slash commands in interactive Claude Code or direct
+requests with the matching `SKILL.md` in another harness.
+[The installing guide](installing.md) covers updating and removing the kit,
+installing for every project instead of one, hooks, and what to read next.
 
 <!--
 SPDX-FileCopyrightText: 2026 Aidan Naveja

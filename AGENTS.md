@@ -1,5 +1,8 @@
 # Agents
 
+To set up a desk, follow the [quickstart](docs/quickstart.md).
+Desk operation takes place in your own workspace, while contributing to the kit involves changing this repository.
+
 Instructions for a coding agent working in this repository. They point at the files that hold the
 rules; nothing here adds one.
 

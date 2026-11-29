@@ -19,7 +19,7 @@ gating decision consults, and product names are the part that changes without wa
   the check in the verification image with `check-jsonschema`, a standard tool that
   understands the whole JSON Schema format.
 - `anthropic.json`, `openai.json`, `google.json`, `local.json`: one file per vendor namespace.
-  Three of those are empty and waiting for someone who uses them.
+  The Google and local registries are empty.
 
 ## Adding a surface
 

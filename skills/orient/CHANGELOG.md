@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## v6
+
+Phase 1 names `--portable` for a harness other than Claude Code, so the PIN and TASK lines say
+they were skipped instead of reading as clean. No change to the procedure. Part of #169.
+
 ## v5
 
 Phase 1 runs `scripts/reorient` from the kit clone as `docs/quickstart.md` lays it out, naming the

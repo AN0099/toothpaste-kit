@@ -5,8 +5,8 @@ description: Agent-callable single-fact update to a standing file right after th
 
 # When to Use
 
-Immediately after the work a standing file should now reflect: a task finished and verified by a
-second party, an open question raised, a state change a later session must see. Called by the agent.
+Use at a clean boundary to record a task that passed the claimant's checks or was verified by a
+second party, an open question raised, or a state change a later session must see. Called by the agent.
 The shared rules, marker and placement are in `docs/partial-captures.md`; read that first.
 
 ## The allowed edits
@@ -15,9 +15,16 @@ One fact per call, and only these kinds:
 
 | Standing file | Allowed |
 |---|---|
-| Task queue | Set one task's status, with a dated note saying what verified it and who the second party was |
+| Task queue | Set one task's status with the dated evidence described below |
 | Open-threads log | Append one dated group before the resolved section |
 | Manifest | Append one line to the current state section |
+
+For **self-checked, awaiting independent verification**, add a dated queue note naming the
+claimant and pointing to the [verification handoff](../../docs/partial-captures.md#verification-handoff).
+The handoff records a check the claimant already ran. A second party reruns it on the recorded
+work and checks the result against the expected evidence. After successful independent
+verification, record completion with a dated note naming the verifier and what they verified.
+If the rerun fails, record the discrepancy and keep the task open.
 
 **The fact must have come from this session's work.** A touch records what just happened; it does
 not correct what an earlier session wrote. A wrong line found in a standing file goes into the
@@ -38,7 +45,7 @@ missing or doubled anchor fails loudly instead of writing in the wrong place.
   note.
 - Move a thread to the resolved log, delete a flag, or rewrite an existing line. Those are judgment
   over the whole record, and they are `session-close`'s.
-- Run the dash sweep or any other check, or state that one passed.
+- Run the dash sweep or any other check. Record prior check results with their attribution.
 - Touch the operating handoff document. Its roster and conventions change by decision, not by
   event.
 

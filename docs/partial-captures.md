@@ -45,6 +45,39 @@ and nothing else is mid-flight. Not in the middle of a task, and not as a substi
 person's `session-log` when compaction is near. Near compaction the right move is to prompt the
 person to run `session-log`.
 
+## Verification handoff
+
+Use this form when the claimant's check passed and the queue status is
+**self-checked, awaiting independent verification**. Keep the filled form in the day's capture
+file under its own heading, and reference it from the dated queue note. Use one command block
+per check.
+
+```markdown
+### Verification handoff for <task ID>
+
+- Claimant and date
+- Work to check (commit, or base commit and patch reference for uncommitted work)
+- Working directory relative to the replay tree
+- Prerequisites and setup commands, including any test inputs
+- Coverage (the claim this check exercises)
+- Expected exit code and required output or artifact
+- Observed exit code and output or artifact from the claimant's run
+
+Paste the exact commands in a fenced block labeled with the shell to use.
+```
+
+For example, a check of the workspace stubs would specify the kit root as its working directory,
+Python 3 as its prerequisite, and exit code 0 as its expected result. Its coverage is the stubs'
+agreement with the standing-document inventory. The commands field would contain:
+
+```sh
+python3 scripts/check-workspace-stubs.py
+```
+
+The verifier prepares the recorded work and prerequisites, then runs the block verbatim in the
+specified shell and directory. The verifier compares the exit code and evidence with the expected
+result and records their name, date, and result for the queue update.
+
 <!--
 SPDX-FileCopyrightText: 2026 Aidan Naveja
 
