@@ -33,13 +33,14 @@ what its author read is a silent error. Supported:
     .license sidecar, as blog/README.md says, not in a comment)
 
 Refused, among others: emphasis, images, raw HTML, blockquotes, tables,
-horizontal rules, setext headings, indented code blocks, reference links.
+horizontal rules, setext headings, indented code blocks, reference links,
+headings with no text, text right after a list item with no blank line or
+indent, a list right after a paragraph, and text after a comment on its
+closing line.
 
-Output: OUT/<slug>.html for each post, OUT/index.html newest first, and
-OUT/style.css. Plain semantic HTML, no scripts. If a write_feed(posts, out_dir)
-function is defined in this file, build calls it as well; without one the
-pages are built alone. Nothing is published: the script writes files into OUT
-and stops.
+Output: OUT/<slug>.html for each post, OUT/index.html newest first,
+OUT/style.css and OUT/feed.xml. Plain semantic HTML, no scripts. Nothing is
+published: the script writes files into OUT and stops.
 
 Usage:
     blog.py build OUT [--posts DIR]   build the site into OUT (default posts: blog/posts)
@@ -182,6 +183,7 @@ BLOCK_REFUSED = [
     (re.compile(r'^\s*(=+|-+)\s*$'), 'setext heading underline'),
     (re.compile(r'^\s*~~~'), 'fenced code with ~~~; use ```'),
     (re.compile(r'^#{1,6}[^#\s]'), 'heading without a space after #'),
+    (re.compile(r'^#{1,6}$'), 'heading with no text'),
     (re.compile(r'^\s*<(?!!--)'), 'raw HTML block'),
 ]
 # Neither pattern has two quantifiers that can match the same characters
@@ -200,6 +202,7 @@ def heading_text(m):
     spaces, #s, spaces; with nothing after the spaces, one space is the text."""
     rest = m.group(3)
     if not rest:
+        # No input reaches this: convert strips each line, so a heading of #s and spaces arrives as bare #s, which HEADING_RE does not match.
         return ' ' if len(m.group(2)) > 1 else None
     cut = len(rest.rstrip().rstrip('#').rstrip())
     return rest[:max(cut, 1)]
@@ -250,6 +253,8 @@ def convert(path, lines, first_ln=1):
                 if j >= len(lines):
                     errs.append(f'{path}:{ln}: HTML comment is not closed')
                     break
+            if j < len(lines) and lines[j].split('-->', 1)[1].strip():
+                errs.append(refuse(path, first_ln + j, 'text after a comment on its closing line'))
             i = j + 1
             continue
         if line.startswith('```'):
@@ -284,12 +289,16 @@ def convert(path, lines, first_ln=1):
             out.append(f'<h{level}>{inline(path, ln, text, errs)}</h{level}>')
             continue
         m = ITEM_RE.match(line)
+        if m and para:
+            errs.append(refuse(path, ln, 'list right after a paragraph; leave a blank line'))
+            continue
         if m and not para:
             indent, tag = len(m.group(1)), 'ul' if m.group(2) in '-*' else 'ol'
             if not lists or indent > lists[-1][0]:
                 if not lists and indent:
                     errs.append(refuse(path, ln, 'indented list with no parent item'))
                 if lists:
+                    # No input reaches this: every item line appends to lists[-1][2] and only a continuation line follows one, so it is never empty here.
                     if not lists[-1][2]:
                         errs.append(refuse(path, ln, 'nested list with no parent item'))
                     close_item()
@@ -297,7 +306,10 @@ def convert(path, lines, first_ln=1):
                 out.append(f'<{tag}>')
             else:
                 close_lists(indent)
-                if lists and lists[-1][0] != indent:
+                if not lists:
+                    lists.append([indent, tag, []])
+                    out.append(f'<{tag}>')
+                elif lists[-1][0] != indent:
                     errs.append(refuse(path, ln, 'list item indentation matches no open list'))
                 if close_item():
                     out.append('</li>')
@@ -309,6 +321,7 @@ def convert(path, lines, first_ln=1):
             if line.startswith(' ') and lists[-1][2]:
                 lists[-1][2].append((ln, line.strip()))
                 continue
+            errs.append(refuse(path, ln, 'text right after a list item; leave a blank line or indent it'))
             close_lists()
         if line.startswith('    '):
             errs.append(refuse(path, ln, 'indented code block; use ```'))
@@ -499,6 +512,25 @@ PLANTED = [
     ('name and date differ', {'2026-10-14-t.md': front(date='2026-10-15')}, 'but the front date is 2026-10-15'),
     ('no front block', {'2026-10-14-t.md': 'Text.\n'}, 'no front block'),
     ('bad name', {'news.md': front()}, 'name must be YYYY-MM-DD-slug.md'),
+    ('outdented item after an indented list', {'2026-10-14-t.md': front(body='  - a\n- b\n')}, 'indented list with no parent item'),
+    ('text right after a list item', {'2026-10-14-t.md': front(body='- a\npara\n')}, 'text right after a list item'),
+    ('list right after a paragraph', {'2026-10-14-t.md': front(body='para\n- x\n')}, 'list right after a paragraph'),
+    ('text after a comment', {'2026-10-14-t.md': front(body='<!-- c --> kept\n')}, 'text after a comment on its closing line'),
+    ('empty heading', {'2026-10-14-t.md': front(body='##\n')}, 'heading with no text'),
+    ('front line not field: value', {'2026-10-14-t.md': front().replace('summary: S', 'summary: S\nTitle: X')}, 'is not "field: value"'),
+    ('front field twice', {'2026-10-14-t.md': front().replace('summary: S', 'summary: S\ntitle: U')}, "front field 'title' given twice"),
+    ('empty front field', {'2026-10-14-t.md': front(title='')}, "front field 'title' is empty"),
+    ('no closing front line', {'2026-10-14-t.md': '---\ntitle: T\ndate: 2026-10-14\nsummary: S\n'}, 'no closing --- line'),
+    ('setext heading', {'2026-10-14-t.md': front(body='Title\n=====\n')}, 'setext heading underline'),
+    ('tilde fence', {'2026-10-14-t.md': front(body='~~~\ncode\n~~~\n')}, 'fenced code with ~~~'),
+    ('heading without a space', {'2026-10-14-t.md': front(body='##Title\n')}, 'heading without a space after #'),
+    ('reference link', {'2026-10-14-t.md': front(body='[a][b]\n\n[b]: https://example.org/\n')}, 'reference or malformed link'),
+    ('unclosed comment', {'2026-10-14-t.md': front(body='<!--\nnot closed\n')}, 'HTML comment is not closed'),
+    ('fence info', {'2026-10-14-t.md': front(body='```sh -x\na\n```\n')}, "code fence info 'sh -x'"),
+    ('indented list', {'2026-10-14-t.md': front(body='  - a\n')}, 'indented list with no parent item'),
+    ('list indent matches no open list', {'2026-10-14-t.md': front(body='- a\n    - b\n  - c\n')}, 'matches no open list'),
+    ('list changes marker', {'2026-10-14-t.md': front(body='- a\n1. b\n')}, 'list changes between - and 1.'),
+    ('indented code block', {'2026-10-14-t.md': front(body='Text.\n\n    code\n')}, 'indented code block'),
 ]
 REQUIRED = ('unsupported construct', 'missing front field', 'duplicate date and title')
 
@@ -511,6 +543,13 @@ def selftest():
         if not ok:
             fails.append(what)
 
+    def raises(run, want):
+        try:
+            run()
+        except BlogError as e:
+            return any(want in m for m in e.args[0])
+        return False
+
     names = [c[0] for c in PLANTED]
     check(all(r in names for r in REQUIRED), 'the three planted cases the design note names are all present')
     with tempfile.TemporaryDirectory() as tmp:
@@ -520,6 +559,9 @@ def selftest():
             f.write(GOOD)
         with open(os.path.join(posts, '2026-10-20-later.md'), 'w') as f:
             f.write(front(title='Later & newer', date='2026-10-20'))
+        with open(os.path.join(posts, '2026-10-13-good.md.license'), 'w') as f:
+            f.write('sidecar\n')
+        check(len(load_posts(posts)) == 2, 'a .license sidecar is skipped')
         got = load_posts(posts)
         check([p['slug'] for p in got] == ['2026-10-20-later', '2026-10-13-good'], 'load_posts returns newest first')
         check(set(got[0]) == {'title', 'date', 'summary', 'slug', 'html'}, 'each post has exactly the agreed keys')
@@ -544,6 +586,14 @@ def selftest():
         pages = ''.join(open(os.path.join(out2, n)).read() for n in os.listdir(out2) if n.endswith('.html'))
         check('<script' not in pages and 'feed.xml' not in pages, 'without write_feed: no script and no feed link')
         check(pages.count('<h1>') == 3, 'each page has one h1')
+        empty = os.path.join(tmp, 'empty')
+        os.mkdir(empty)
+        build(os.path.join(tmp, 'out3'), empty)
+        check('No posts yet.' in open(os.path.join(tmp, 'out3', 'index.html')).read(), 'an empty blog says so')
+        check(raises(lambda: load_posts(os.path.join(tmp, 'none')), 'no posts directory'), 'a missing posts directory is refused')
+    check(parse_front('p', ['---', 'title: "A: b"', 'date: 2026-10-14', 'summary: S', '---'])[0]['title'] == 'A: b', 'a quoted front value loses its quotes')
+    check(convert('p', ['[m](mailto:a@example.org)']) == '<p><a href="mailto:a@example.org">m</a></p>\n', 'a mailto link is kept')
+    check(convert('p', ['* one']) == '<ul>\n<li>one\n</li>\n</ul>\n', 'a * item is a list item')
     for name, files, want in PLANTED:
         with tempfile.TemporaryDirectory() as tmp:
             for fn, text in files.items():
@@ -935,6 +985,8 @@ def feed_selftest():
             hit = any(want in p for p in probs)
             check(ok_once and hit, f'planted feed {name} is refused'
                   + ('' if hit else f' (old text found {text.count(old)} time(s); got: {probs})'))
+        check(any('2 items for 1 posts' in p for p in feed_problems(text, got[:1])), 'a feed with an item too many is refused')
+        check(any('posts go newest first' in p for p in feed_problems(text, got[::-1])), 'a feed in the wrong order is refused')
 
         cl = os.path.join(tmp, 'CHANGELOG.md')
         with open(cl, 'w') as f:
@@ -962,6 +1014,18 @@ def feed_selftest():
             except BlogError as e:
                 msg = '\n'.join(e.args[0])
             check(want in msg, label + ('' if want in msg else f' (got: {msg or "no error"})'))
+        p11, _ = release_post('1.1.0', cl, drafts)
+        # REUSE-IgnoreStart
+        check(open(p11).read().count('SPDX-License-Identifier') == 1, 'a section ends at the closing comment')
+        # REUSE-IgnoreEnd
+        cl2 = os.path.join(tmp, 'CHANGELOG2.md')
+        with open(cl2, 'w') as f:
+            f.write('# Changelog\n\n## 2.0.0 (2026-11-01)\n\nSome **bold**.\n')
+        path2, ref2 = release_post('2.0.0', cl2, drafts)
+        check(any('emphasis' in r for r in ref2), 'release-post returns the draft refusals')
+    check(feed_problems('<rss version="2.0"/>', []) == ['no channel element'], 'a feed with no channel is refused')
+    d = draft_text('1', '2026-01-01', ['```', '### kept', '```', '### raised'], '')
+    check('### kept' in d and '\n## raised' in d, 'a heading inside a fence is not raised')
     bomb = ('<?xml version="1.0"?><!DOCTYPE rss [<!ENTITY a "' + 'a' * 1000 + '">'
             + ''.join(f'<!ENTITY a{i} "' + '&a;' * 10 + '">' for i in range(5))
             + ']><rss version="2.0"><channel>&a4;</channel></rss>')
