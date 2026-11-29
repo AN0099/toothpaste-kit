@@ -175,7 +175,7 @@ A contributor without push access to this repository, which is everyone but the 
    gh pr create --repo AN0099/toothpaste-kit --base <base> --head <you>:<prefix>/<words> --body-file <file>
    ```
 
-CI runs the same gates on the pull request, and the maintainer reviews and merges it.
+CI runs the same gates on the pull request, and the maintainer reviews and merges it. It merges with a merge commit, never squash or rebase, so main holds the exact commits CI checked, each with its own sign-off and `Assisted-by` and `Agent-Effort` trailers. The repository settings offer only that method.
 
 ## Licence and sign-off
 
