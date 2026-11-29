@@ -158,9 +158,9 @@ The changes up to 0.1.0. Each later release has its own section below, newest fi
     is live, so the questionnaire reaching passing updates the README with no further commit.
   - **Branch protection is in place and is stronger than the bullet assumed.** Ruleset
     `23662331` carries six rules. Its `required_status_checks` rule bound five contexts on
-    2026-09-19 and binds seven as read from the rulesets API on 2026-10-30: `gates`,
-    `markdownlint`, `Analyze (python)`, `Analyze (actions)`, `dco`, `pr-body` and
-    `commit-attribution`. A direct push to the default branch cannot succeed at all,
+    2026-09-19 and binds eight as read from the rulesets API on 2026-11-29: `gates`,
+    `Analyze (python)`, `Analyze (actions)`, `dco`, `commit-attribution`, `compliance`,
+    `build (ubuntu-latest)` and `build (ubuntu-24.04-arm)`. A direct push to the default branch cannot succeed at all,
     established by attempting one: the `code_scanning` rule demands CodeQL results for a commit
     the remote has not accepted. No `pull_request` rule declares
     this, so the constraint is emergent rather than configured, and `docs/security-posture.md`
@@ -203,7 +203,8 @@ Since that record, governance, versioning, branch protection and most other rows
 `docs/security-posture.md` for each row's current state. The ordering above is not a plan.
 The plan, once the target tier is fixed, belongs in its own document with one row per criterion and
 a pointer to the evidence, because a posture claim without per-criterion evidence is the same
-unverifiable clean result this project's own conventions reject.
+unverifiable clean result this project's own conventions reject. That document is now
+`docs/security-posture.md` section 8, "Criterion IDs", one row per criterion of each target.
 
 ## Unreleased
 

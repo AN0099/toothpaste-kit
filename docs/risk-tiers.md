@@ -78,7 +78,8 @@ This tier covers skills under `skills/`, hook rules under `hooks/` and agent con
   header of `scripts/gates.sh`.
 - The local copy and the CI copy of a gate stay one text. Source: `.github/workflows/gates.yml`, the
   header comment.
-- A workflow uses no third party action and pins versions exactly. Source:
+- A workflow uses no third party action, except `scorecard.yml` (`docs/security-posture.md`
+  row 3.7), and pins versions exactly. Source:
   `docs/security-posture.md`, section 7. As current practice rather than a rule, each workflow
   declares its own `permissions`, read-only plus the writes a job needs; row 4.4 records the practice.
 - A workflow binds only once it is a required status check in the ruleset on the default branch.

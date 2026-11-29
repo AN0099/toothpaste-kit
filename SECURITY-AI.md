@@ -41,7 +41,7 @@ for every change".
 | Where | Rule | Source |
 |---|---|---|
 | `scripts/`, `hooks/`, `skills/` | Code MUST be this project's own, already present on a plain system, or an implementation of a published standard. It MUST NOT be fetched from a package registry at run time | `docs/security-posture.md`, section 7, the local core |
-| A workflow | A pinned package MAY be invoked in a step. A third party action MUST NOT be used. A pinned version MUST be exact | `docs/security-posture.md`, section 7, the runner |
+| A workflow | A pinned package MAY be invoked in a step. A third party action MUST NOT be used, except `scorecard.yml`, recorded in `docs/security-posture.md` row 3.7. A pinned version MUST be exact | `docs/security-posture.md`, section 7, the runner |
 
 Keywords are BCP 14, per `docs/document-layers.md`.
 

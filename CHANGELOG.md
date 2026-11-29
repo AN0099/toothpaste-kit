@@ -67,6 +67,15 @@ skill lives in that skill's own `CHANGELOG.md`.
   exit 2, `--fetch`, the remote level, the default ROOT and the lines no plant reached.
 - The quickstart explains how to load the workspace config and request a skill directly in
   another harness, with a separate Claude Code slash command discovery check. Fixes #168.
+- `docs/security-posture.md` rows 3.6, 4.4 and 7.2 match the tree: the two hash-pinned
+  pip manifests and the digest-pinned base images Dependabot does not track, and `scorecard.yml`'s
+  `read-all` and `id-token: write`; `docs/project-state.md` points to section 8 as the
+  per-criterion plan. Part of #123.
+- The `tags` workflow's refusal message fits a release tag deleted and pushed back as
+  well as a new tag, its header names a delete and recreate of the highest tag as accepted by
+  the step and refused only by the ruleset, and `docs/releasing.md` step 5 says every `v` tag
+  can be moved or deleted while the ruleset is disabled, so the window is kept to one push.
+  Fixes #116.
 - `docs/quickstart.md` step 1 links a reader with an existing clone or another folder to the
   subsection after step 2, and "Done" says when to type `/orient` and the `reorient` command it
   runs; the stub gate's comment in `scripts/gates.sh` says the script's default paths are
