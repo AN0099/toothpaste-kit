@@ -106,6 +106,19 @@ skill lives in that skill's own `CHANGELOG.md`.
 - `event-base.json` and the three review-round schemas drop their `$id`, which named a wrong
   location, as the other three schemas already had; a `$ref` added to one later now resolves
   beside the file. Part of #125.
+- `scripts/blog.py`: an indented list item followed by an unindented one is refused with its file
+  and line instead of crashing the build with an IndexError. The converter now also refuses a
+  heading with no text, text right after a list item with no blank line or indent, a list right
+  after a paragraph, and text after a comment on its closing line, which rendered differently from
+  what the author read; the header's Refused list names them, and its Output paragraph names
+  `feed.xml`. The selftest gains 31 cases, for every refusal and feed check it did not reach, and
+  `scripts/gates.sh --selftest` runs `release-post` and the script with no subcommand on a copy.
+- `scripts/check-branch-name` refuses a branch or tag name holding a line break, and its
+  selftest pins the 40-character limit, the minor's and a 10-digit patch's length, a lower
+  patch, the form check and the skip of malformed tags in `--tag-new`, and every arm of the
+  command line; gate 13 plants a widened and a missing ruleset and runs `.githooks/pre-push`
+  on four planted lines. Its usage text gives exit 2 for a usage error, and `CONTRIBUTING.md`
+  says the hook checks a tag's form, not that it is greater than every other tag.
 
 ## 0.7.0 (2026-11-24)
 

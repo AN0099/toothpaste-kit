@@ -849,6 +849,41 @@ PY
     sh "$tmp/bn-ok/scripts/check-branch-name" --selftest >/dev/null 2>&1
     plant_rejected $bad $? "branch name gate, tag comparison removed"
   fi
+  # And when the ruleset excludes more than main and <prefix>/*, with the
+  # prefix list unchanged.
+  sed 's|"refs/heads/main",|"refs/heads/main", "refs/heads/*",|' .github/rulesets/branch-names.json > "$tmp/bn-bad/.github/rulesets/branch-names.json"
+  cp scripts/check-branch-name "$tmp/bn-bad/scripts/"
+  sh "$tmp/bn-bad/scripts/check-branch-name" --selftest >/dev/null 2>&1
+  bad=$?
+  sh "$tmp/bn-ok/scripts/check-branch-name" --selftest >/dev/null 2>&1
+  plant_rejected $bad $? "branch name gate, ruleset widened"
+  # And when the ruleset is missing, so the lists cannot be compared.
+  rm "$tmp/bn-bad/.github/rulesets/branch-names.json"
+  sh "$tmp/bn-bad/scripts/check-branch-name" --selftest >/dev/null 2>&1
+  bad=$?
+  sh "$tmp/bn-ok/scripts/check-branch-name" --selftest >/dev/null 2>&1
+  plant_rejected $bad $? "branch name gate, ruleset missing"
+  # .githooks/pre-push, in a scratch repository holding the hook and the
+  # script. Each line is fed to it on its own stdin and must give its exit;
+  # nothing is pushed.
+  mkdir -p "$tmp/pp/scripts" "$tmp/pp/.githooks" && cp scripts/check-branch-name "$tmp/pp/scripts/" &&
+    cp .githooks/pre-push "$tmp/pp/.githooks/" && ( cd "$tmp/pp" && git init -q )
+  pp_sha=1111111111111111111111111111111111111111
+  pp_zero=0000000000000000000000000000000000000000
+  pp_bad=0
+  for pp_c in "1 refs/heads/x $pp_sha refs/heads/wip/x $pp_zero" \
+              "0 refs/heads/x $pp_sha refs/heads/docs/a $pp_zero" \
+              "1 refs/tags/v1.2 $pp_sha refs/tags/v1.2 $pp_zero" \
+              "0 (delete) $pp_zero refs/heads/wip/x $pp_sha"; do
+    pp_want=${pp_c%% *}
+    printf '%s\n' "${pp_c#* }" | ( cd "$tmp/pp" && sh .githooks/pre-push origin /nonexistent ) >/dev/null 2>&1
+    pp_got=$?
+    if [ "$pp_got" -ne "$pp_want" ]; then
+      echo "PLANT FAIL  pre-push hook, '${pp_c#* }': wanted exit $pp_want, got $pp_got"; pp_bad=1; plant_fail=1
+    fi
+  done
+  plant_n=$((plant_n + 1))
+  [ "$pp_bad" -eq 0 ] && echo "PLANT ok    pre-push hook gives each planted line its wanted exit"
 
   # Gate 14: a copy of the hook missing one trailer must fail its cases.
   sed 's/Assisted-by/Assisted-xx/' .githooks/commit-msg > "$tmp/commit-msg-weak"
@@ -979,6 +1014,21 @@ PY
   fi
   blog_check >/dev/null 2>&1
   plant_rejected $bad $? "blog gate, a post the builder refuses"
+
+  # Gate 20: on a copy of the tree, release-post refuses a version whose post
+  # exists and drafts one whose post does not, and the script with no
+  # subcommand prints its usage and exits 2, not 0 and not a traceback's 1.
+  mkdir -p "$tmp/rp/scripts" && cp scripts/blog.py "$tmp/rp/scripts/" && cp CHANGELOG.md "$tmp/rp/" && cp -r blog "$tmp/rp/"
+  rp_out=$(cd "$tmp/rp" && python3 scripts/blog.py release-post 0.6.0 2>&1)
+  bad=$?
+  case $rp_out in *'already exists'*) ;; *) bad=0 ;; esac
+  (cd "$tmp/rp" && python3 scripts/blog.py release-post 0.2.0 >/dev/null 2>&1 && test -f blog/posts/2026-09-26-v0.2.0.md)
+  plant_rejected $bad $? "blog release-post, a version whose post exists"
+  (cd "$tmp/rp" && python3 scripts/blog.py >/dev/null 2>&1)
+  bad=$?
+  [ "$bad" -eq 2 ] || bad=0
+  (cd "$tmp/rp" && python3 scripts/blog.py --help >/dev/null 2>&1)
+  plant_rejected $bad $? "blog with no subcommand"
 
   # gates.sh from another directory: one copy of the kit holding two copies
   # of gates.sh cut down to gate 8, which reads scripts/ from the kit root,
