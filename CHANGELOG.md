@@ -7,6 +7,13 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 ### Added
 
+- `reorient --portable` skips the Claude Code user settings and shell process
+  probes and marks both PIN and TASK as skipped. Fixes #169.
+- `docs/partial-captures.md` gains a Verification handoff form a second party can rerun, and
+  `examples/workspace/CLAUDE.md` names the state **self-checked, awaiting independent
+  verification**. Fixes #175.
+- `orchestration/registry/openai.json` lists `openai:codex-cli` and `openai:chatgpt`, both
+  derived, so a relay message from either can fill capability and regime. Fixes #177.
 - `CONTRIBUTING.md`, "Changing a skill's interface": an interface change is
   announced under a Deprecated heading, the old form working through the next
   release, naming the skill, the old and new form and the release that removes
@@ -23,6 +30,8 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 ### Changed
 
+- `AGENTS.md` opens with a pointer to `docs/quickstart.md` for an agent setting up a desk, and
+  a sentence telling operating a desk apart from contributing to the kit. Fixes #167.
 - `GOVERNANCE.md` gains a Hive section: Hive, a GitHub App, may label, comment, file issues
   and open pull requests from its own branches, and never merges. "What is not delegated"
   names it beside Dependabot, and the review date is 2026-11-27.
@@ -50,6 +59,8 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 ### Fixed
 
+- The quickstart explains how to load the workspace config and request a skill directly in
+  another harness, with a separate Claude Code slash command discovery check. Fixes #168.
 - `docs/quickstart.md` step 1 links a reader with an existing clone or another folder to the
   subsection after step 2, and "Done" says when to type `/orient` and the `reorient` command it
   runs; the stub gate's comment in `scripts/gates.sh` says the script's default paths are
