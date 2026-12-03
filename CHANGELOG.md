@@ -128,6 +128,14 @@ skill lives in that skill's own `CHANGELOG.md`.
   command line; gate 13 plants a widened and a missing ruleset and runs `.githooks/pre-push`
   on four planted lines. Its usage text gives exit 2 for a usage error, and `CONTRIBUTING.md`
   says the hook checks a tag's form, not that it is greater than every other tag.
+- `scripts/remote-level.sh` takes the host from a URL's authority and an scp-form remote's
+  host part only, so an `@` later in the path, query or fragment no longer makes an external
+  remote read as internal. `scripts/reflow-md.py` leaves fenced code as written, including a
+  shorter fence or a blank run inside it, and keeps a numbered item after a paragraph inside
+  the item above as its own item. `scripts/mdlint.py` prints a failed exemption or control
+  as `PLANT FAIL`, and `scripts/gates.sh` fails the attribution gate when its cases file is
+  missing, reads a crashed mdlint selftest as a failure, and its gate 16 plant now fails for
+  the reason it names. Each has a selftest row.
 
 ## 0.7.0 (2026-11-24)
 

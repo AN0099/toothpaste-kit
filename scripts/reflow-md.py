@@ -86,6 +86,10 @@ def reflow(text):
     fence_close = None      # closing marker while inside a fenced block
     in_front = False
     in_list = False
+    # Set by any list item and cleared only by a paragraph at the margin, so a
+    # numbered item after an indented paragraph inside the item above is
+    # still a sibling item, not a continuation of that paragraph.
+    list_open = False
 
     for i, line in enumerate(lines):
         # YAML front matter, only when it opens on the very first line
@@ -102,21 +106,29 @@ def reflow(text):
         # fenced code: copy verbatim until the matching closer
         if fence_close is not None:
             out.append(line)
-            if line.strip().startswith(fence_close):
+            # A closer is a run of the opener's character, at least as long
+            # and with nothing after it, so ``` cannot close ```` and
+            # ```python cannot close anything.
+            run = line.strip()
+            if (run and set(run) == {fence_close[0]}
+                    and len(run) >= len(fence_close)):
                 fence_close = None
             continue
         m = FENCE.match(line)
         if m:
             flush()
             in_list = False
-            fence_close = m.group(2)[0] * 3
+            fence_close = m.group(2)
             out.append(line)
             continue
 
         if line.strip() == '':
             flush()
             in_list = False
-            out.append('')
+            # Runs of blank lines collapse to one here, outside fences and
+            # front matter, so a blank run inside a fence is kept.
+            if not out or out[-1] != '':
+                out.append('')
             continue
 
         # a setext underline belongs to the line above it
@@ -138,14 +150,15 @@ def reflow(text):
         # Only an ordered list starting at 1 can interrupt a paragraph, so
         # "2. " inside an open paragraph continues it.
         m = LIST.match(line)
-        if (m and buf and not in_list and m.group(2)[0].isdigit()
+        if (m and buf and not in_list and not list_open
+                and m.group(2)[0].isdigit()
                 and int(m.group(2).rstrip('.) \t')) != 1):
             buf.append(line)
             continue
 
         if m:
             flush()
-            in_list = True
+            in_list = list_open = True
             buf.append(line.rstrip())
             continue
 
@@ -166,10 +179,12 @@ def reflow(text):
             flush()
             in_list = False
 
+        if not buf and line == line.lstrip():
+            list_open = False
         buf.append(line)
 
     flush()
-    result = re.sub(r'\n{3,}', '\n\n', '\n'.join(out))
+    result = '\n'.join(out)
     return result.rstrip('\n') + '\n'
 
 
@@ -210,6 +225,26 @@ def selftest():
               file=sys.stderr)
     else:
         print('pass  front matter only on the first line')
+
+    # Fenced code is copied as found: a shorter run or one with an info string
+    # does not close a fence, and a blank run inside one is not collapsed.
+    # A numbered item after an indented paragraph in the item above stays an
+    # item, while a paragraph at the margin still closes the list.
+    for name, text, want in (
+            ('a ``` inside a ```` fence', '````\n```\na\nb\n````\n', None),
+            ('a ```python line inside a fence', '```\n```python\na\nb\n```\n', None),
+            ('a blank run inside a fence', '```\na\n\n\n\nb\n```\n', None),
+            ('11. after a paragraph inside 10.', '10. a\n\n   b\n   c\n11. d\n',
+             '10. a\n\n   b c\n11. d\n'),
+            ('2. after a paragraph at the margin', '- a\n\nPara\n2. x\n',
+             '- a\n\nPara 2. x\n')):
+        want = text if want is None else want
+        got = reflow(text)
+        if got != want:
+            ok = False
+            print(f'FAIL  {name}: got {got!r}', file=sys.stderr)
+        else:
+            print(f'pass  {name}')
 
     # The fixture file ends in a newline, so its last paragraph is flushed by
     # the blank line that follows. A file without one needs the final flush.
