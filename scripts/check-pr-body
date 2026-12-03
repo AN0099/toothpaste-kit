@@ -15,6 +15,9 @@ Fails (exit 1) on any of:
   comment     a template <!-- comment --> left in the body
   provenance  the box under "Drafted with an agent?" ticked and no filled
               Provenance section, when the template has one
+  template    a line of the template's own prose or code left in the body
+              word for word; headings, checkbox items, HTML tags and fence
+              lines are expected to stay and are not compared
 
 The template is read on every run, so the check follows it. Headings inside
 code fences do not count, and neither does a Provenance section holding only
@@ -56,8 +59,22 @@ def headings(text):
     return out
 
 
+def template_lines(template):
+    out = []
+    for line in strip_comments(template).splitlines():
+        s = line.strip()
+        if not s or s.startswith(("#", "- [", "<", "```")):
+            continue
+        out.append(s)
+    return out
+
+
 def check(body, template):
     found = []
+    kept = {line.strip() for line in body.splitlines()}
+    for s in template_lines(template):
+        if s in kept:
+            found.append(f"template: template text left in the body: {s}")
     have, pos = headings(body), 0
     for h in headings(strip_comments(template)):
         try:
@@ -75,7 +92,8 @@ def check(body, template):
 
 def selftest():
     template = ("# What this changes\n\n<!-- say it -->\n\n## Checks\n\n"
-                "```sh\n# not a heading\n```\n\n## Drafted with an agent?\n\n"
+                "Run this before opening the PR.\n\n"
+                "```sh\n# not a heading\n./scripts/gates.sh --selftest\n```\n\n## Drafted with an agent?\n\n"
                 "- [ ] Yes\n\n<details>\n<summary>Provenance</summary>\n\n"
                 "<!-- trailers -->\n\n</details>\n")
     prov = "\n\n<details>\n<summary>Provenance</summary>\n\nAssisted-by: m via t/1\n\n</details>\n"
@@ -112,6 +130,12 @@ def selftest():
         ("deep template, met", "# What this changes\n\n### Deep\n", set(), deep),
         ("deep template, unmet", "# What this changes\n\n## Deep\n", {"heading"}, deep),
         ("no provenance in template", good + "- [x] Yes\n", set(), template.split("<details>")[0]),
+        ("template instruction left", good.replace("## Checks\n\n", "## Checks\n\nRun this before opening the PR.\n\n")
+         + "No.\n", {"template"}),
+        ("template command left", good.replace("## Checks\n\n", "## Checks\n\n```sh\n./scripts/gates.sh --selftest\n```\n\n")
+         + "No.\n", {"template"}),
+        ("template words inside a sentence", good.replace("One line.", "One line; Run this before opening the PR, it said.")
+         + "No.\n", set()),
     ]
     ok = True
     for name, body, want, *tpl in cases:

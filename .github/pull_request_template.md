@@ -10,11 +10,7 @@
 
 ## Checks
 
-Run this before opening the PR. It is the same command the `gates` job in CI runs.
-
-```sh
-./scripts/gates.sh --selftest
-```
+<!-- Tick each box once it holds. The command, and how CI runs it, are in CONTRIBUTING.md, "Run the checks the way CI runs them". -->
 
 - [ ] `./scripts/gates.sh --selftest` passes
 - [ ] Every commit is signed off (`git commit -s`)
