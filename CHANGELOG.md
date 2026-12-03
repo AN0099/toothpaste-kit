@@ -47,8 +47,8 @@ skill lives in that skill's own `CHANGELOG.md`.
   decision (go, defer, split or abandon), since opening it says the release is
   going.
 - `scripts/reflow-md.py`'s selftest covers writing a file, not only `--check`.
-- `document-standards` gains a Findings and Sources section, fourteen writing patterns adapted
-  from humanizer, a facts-unchanged check in its pre-flight checklist and a Generic Conclusions
+- `document-standards` gains a Findings and Sources section, fourteen writing patterns, a
+  facts-unchanged check in its pre-flight checklist and a Generic Conclusions
   pattern. `technical-documents` gains a Headers and Opening section. `working-preferences`
   gains bounded loops and an `at:` segment marking an attachment, which `docs/glossary.md`
   lists in the answer grammar. `daily-dashboard` ends its ranked todos with a one-line

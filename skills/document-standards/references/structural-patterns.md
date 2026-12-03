@@ -104,9 +104,9 @@ forward, or it carries the thread from the last sentence.
 
 "Step 1 / Step 2," "Stage 1 / Stage 2," "Phase 01 / Phase 02" used as the label itself. The actual step content is the label; if progression must be shown, use the verb-noun directly ("Install," "Configure," "Ship").
 
-## Patterns Adapted from humanizer
+## Further Patterns
 
-Each entry below covers a pattern the sections above did not, adapted from blader/humanizer v4.0.0 (MIT), which draws on Wikipedia's "Signs of AI writing". Rewritten in this file's form; the examples there are not copied.
+Each entry below covers a pattern the sections above did not.
 
 - **Sayings that sound deep.** "At its core," "the real question is," "what really matters," "the heart of the matter." An ordinary point dressed as a hidden truth. Replace the saying with the specific point.
 - **Arguing with no one.** "To be clear," "I'm not saying," "this isn't about," "some might say." An objection or option the text never raised, usually left over from a draft. Remove the rebuttal along with its target.
@@ -125,11 +125,11 @@ Each entry below covers a pattern the sections above did not, adapted from blade
 
 ## Generic Conclusions
 
-A conclusion that would hold just as well for a neighbouring topic: swap the system, the release or the team and the sentence is still true ("a complex picture emerges," "plays an important role," "further work is needed"). Nothing could make it wrong, so it tells the reader nothing. Fix: name the specific finding and what it rests on, or cut the sentence. Adapted from leiverkus/research-superpowers' semantic-wiki-review.
+A conclusion that would hold just as well for a neighbouring topic: swap the system, the release or the team and the sentence is still true ("a complex picture emerges," "plays an important role," "further work is needed"). Nothing could make it wrong, so it tells the reader nothing. Fix: name the specific finding and what it rests on, or cut the sentence.
 
 ## When Not to Act
 
-These exceptions apply to the humanizer patterns and the Generic Conclusions pattern above. Leave a watched phrase alone inside a quotation, a title, a proper name, or a passage that discusses the phrase rather than uses it. A quoted third-party source keeps its wording.
+These exceptions apply to the Further Patterns and the Generic Conclusions pattern above. Leave a watched phrase alone inside a quotation, a title, a proper name, or a passage that discusses the phrase rather than uses it. A quoted third-party source keeps its wording.
 
 <!--
 SPDX-FileCopyrightText: 2026 Aidan Naveja
