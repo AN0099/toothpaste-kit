@@ -28,6 +28,31 @@ Both layers are kept. The failure this prevents is a README that reads like a la
 | Procedures | One per recurring operation. How to run it, and the reasoning that is not recoverable from the command itself | Human-facing |
 | `postmortem-*.md` | One per incident or near miss. Kept permanently | Provenance, tiered |
 
+## Task queue
+
+The example queue has a `tasks` array. Each entry has a unique `id`, a
+`title` describing the work, a `status`, and an `assignee`.
+
+```json
+{
+  "id": "TK-001",
+  "title": "Read index.md and verify that every standing file it lists exists.",
+  "status": "pending",
+  "assignee": null
+}
+```
+
+Use `pending` for work ready to start, `in_progress` for work underway,
+`blocked` for work waiting on a dependency, and `done` for finished work.
+Set `assignee` to the person or agent's desk ID, or use `null` to leave
+the task unassigned.
+
+When the operator delegates the choice for this turn, select the first
+`pending` entry in array order whose assignee is your desk ID or `null`.
+Report the selected ID and title. If no entry qualifies, report that
+and ask the operator what to queue or assign. Work starts only when
+the operator authorizes execution.
+
 ## How they work together
 
 **`index.md` is the entry point and it goes stale.** It names which documents must stay current, which is what `session-close` phase 2 checks. Trust it over memory of a previous session, and correct it when it is wrong.

@@ -72,6 +72,8 @@ skill lives in that skill's own `CHANGELOG.md`.
   queue that parses but is not a list of task objects, where it stopped with a traceback and
   dropped the FLAG and STANDING lines. Its selftest gains rows for each, for both refusals that
   exit 2, `--fetch`, the remote level, the default ROOT and the lines no plant reached.
+- The example desk includes a starter task, and the quickstart and standing documents
+  describe the queue and how a desk picks its first task. Fixes #174.
 - The quickstart explains how to load the workspace config and request a skill directly in
   another harness, with a separate Claude Code slash command discovery check. Fixes #168.
 - `docs/security-posture.md` rows 3.6, 4.4 and 7.2 match the tree: the two hash-pinned

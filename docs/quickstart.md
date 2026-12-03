@@ -83,7 +83,15 @@ workspace, and `context`, `lead-handoff.md`, `task-queue.json`,
 These are the standing files the skills read. `CLAUDE.md` tells every
 session where the others are: the session logs go in `.agents/context/`, and
 `index.md` lists the files that must stay current. The rest are stubs with
-comments saying what goes in them. Leave them as they are for now.
+comments saying what goes in them, plus a starter task in
+`task-queue.json` to verify the files listed in `index.md` exist.
+
+To try a delegated first task, ask the agent to choose and report the
+first eligible task from `.agents/task-queue.json`. It takes the first
+`pending` task in file order assigned to it or with a null assignee.
+On a fresh desk that is `TK-001`. Ask the agent to do the task when
+you want it to begin. See [Task queue](standing-documents.md#task-queue)
+for the entry fields and statuses.
 
 ## 4. Install the skills into the workspace
 
