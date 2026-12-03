@@ -195,8 +195,10 @@ none.
   [`hooks/hookify.branch-name-guard.local.md`](../hooks/hookify.branch-name-guard.local.md) is the
   agent rule, its cases in [`tests/branch-guard-cases.tsv`](../tests/branch-guard-cases.tsv).
 - **[`.githooks/commit-msg`](../.githooks/commit-msg), run by
-  [`commit-attribution.yml`](../.github/workflows/commit-attribution.yml).** Now also refuses the
-  `Assisted-by:` and `Agent-<name>:` trailers, and the workflow runs the hook rather than a copy of
+  [`commit-attribution.yml`](../.github/workflows/commit-attribution.yml).** Now also checks the
+  `Assisted-by:` and `Agent-<name>:` trailers: it allows `Assisted-by: <model> via <tool>/<version>`
+  and `Agent-Effort: <level>`, and refuses any other form of either and any other `Agent-` name.
+  The workflow runs the hook rather than a copy of
   its pattern. Gate 14 runs it against [`tests/attribution-cases.tsv`](../tests/attribution-cases.tsv).
 
 <!--

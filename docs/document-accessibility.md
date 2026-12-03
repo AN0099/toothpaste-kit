@@ -116,7 +116,9 @@ discovered by a reader:
   drop-in later. Seven of them exist for accessibility rather than tidiness:
   MD001, MD025 and MD041 for heading structure and title (G141, H42, G88, F25);
   MD045 for image alt text (G100, G82); MD059 and MD034 for link purpose (G91,
-  H30, F84); MD056 for table structure (H51, F91). It states its own coverage,
+  H30, F84); MD056 for table column count (H51). F91, a missing header
+  separator, is not checked: without the separator the lines are not a table,
+  so no table rule sees them. It states its own coverage,
   and `--selftest` plants a positive for every rule before a clean run is
   trusted.
 - **The output side, produced artifacts** (PDF/UA and the document pipeline),

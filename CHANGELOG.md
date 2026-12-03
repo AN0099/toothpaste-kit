@@ -59,6 +59,13 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 ### Fixed
 
+- Four documents no longer claim what the kit lacks. `docs/acmm.md` says the commit-msg
+  hook checks the `Assisted-by:` and `Agent-` trailers, not that it refuses them;
+  `docs/control-layers.md` says its `just` recipes and credential scan come from the working
+  tree the design came from, and names the kit's own em dash hook and gate;
+  `docs/document-accessibility.md` and `scripts/mdlint.py` no longer map F91, a missing table
+  header separator, to MD056, which counts columns only; and `docs/accessibility.md` names
+  `document-accessibility.md` as the companion its scope line promises.
 - `scripts/reorient` runs its Python with `-I`, so a `json.py` in the working directory no
   longer runs in place of the module; reads `origin/HEAD` as the pointer it is, so a cloned
   inbox no longer reports each note twice, once under a branch named `origin`; and names a

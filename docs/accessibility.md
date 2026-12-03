@@ -172,9 +172,10 @@ repeating it becomes a document nobody finishes.
 - `interface-contract.md`: current status of the brevity code and the input syntax.
 - `skills/working-preferences/SKILL.md`: normative location of the brevity code;
   `skills/house-preferences/SKILL.md`, of the input syntax and the reply-cost rules.
-- The accessibility of produced artifacts, covering WCAG, PDF/UA and the document pipeline, is
-  not covered in this repository. It belongs with the ingestion specification and is named here as
-  a gap rather than promised as forthcoming.
+- `document-accessibility.md`: the output side, the accessibility of the Markdown this repository
+  ships, against WCAG techniques. PDF/UA and the document pipeline are not covered in this
+  repository; they belong with the ingestion specification and are named here as a gap rather than
+  promised as forthcoming.
 
 <!--
 SPDX-FileCopyrightText: 2026 Aidan Naveja

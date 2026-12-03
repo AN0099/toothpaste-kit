@@ -3,6 +3,11 @@
 **Status: working draft.** How automation, gates and the human divide responsibility in
 this system, borrowed from process-safety practice rather than from software convention.
 
+The examples below are from the private working tree this kit came out of (see
+[What a document here may say](#what-a-document-here-may-say-about-the-system-it-describes)).
+Where this kit carries the same control, its own file is named; `just` recipes, `CLASSIFIED/` and a
+credential scan are not part of the kit.
+
 The claim: a control system is not one mechanism that works. It is several independent mechanisms
 with different failure modes, arranged so that each covers what the others miss, plus at least one
 part deliberately built to break first and cheaply.
@@ -71,8 +76,9 @@ interlock, and building it as an interlock guarantees it gets bypassed.
 This system already has a real example: the em dash rule lives in a file loaded into every agent's
 context, so the rule and the checker share a channel. When a measurement ran, that shared channel
 meant the check could not discriminate between the arms of its own experiment. That is common-cause
-failure, and it is the reason the same rule appears independently in a hook and in a `just` recipe
-rather than only in prose.
+failure, and it is the reason the same rule appears independently in a hook and in a gate
+(`hooks/hookify.em-dash-gate.local.md` and `gate_em_dash` in `scripts/gates.sh`) rather than only
+in prose.
 
 **Bypass is a managed operation, not a flag.** In plant practice, defeating an interlock requires
 authorisation, a reason, and an expiry. The software equivalent is that `--no-verify` and
@@ -165,7 +171,7 @@ existing analysis, and it feeds both forward to the decision and backward into w
 A loop with good orientation can run implicit guidance straight from Orient to Act, skipping the
 explicit decision entirely, which is what expertise looks like from outside.
 
-Mapped here, and every one of these already exists:
+Mapped here, as they exist in the working tree this design came from:
 
 | Stage | Here |
 |---|---|
