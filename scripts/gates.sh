@@ -18,7 +18,7 @@
 # claims to enforce.
 #
 # Coverage, stated because a check that does not state its coverage is not a
-# check. These eighteen gates cover: the em dash ban, the private task ID ban,
+# check. These nineteen gates cover: the em dash ban, the private task ID ban,
 # JSON wellformedness, registry self-consistency (including every vendor
 # file's shape against surface-descriptor.schema.json, checked by
 # scripts/schema-check.py, which fails loudly on any schema keyword it does
@@ -48,7 +48,9 @@
 # pinned by a full commit SHA, or a docker:// action not pinned by digest,
 # fails, and the blog builder's selftest in scripts/blog.py, which plants
 # each page and feed check it makes, then a build of blog/posts, so a post
-# the builder refuses fails here and not at deploy. They
+# the builder refuses fails here and not at deploy, and each hook under
+# hooks/python/ passing its own --selftest, which carries its planted
+# positives and negatives. They
 # do NOT cover: en dashes (ranges and clause separators are not mechanically
 # separable, so that stays a review prompt), prose quality, internal link
 # validity, whether a skill's Scope Pointer is last, or whether any document's
@@ -296,6 +298,28 @@ gate_hooks() {
   fi
 }
 
+# ---------------------------------------------------------------- 19
+# Every hook under hooks/python/ runs its own --selftest. A hook added there
+# without a selftest mode fails, which is intended: a check with no planted
+# case has not been shown able to fire.
+hook_selftests() {
+  hs_rc=0
+  for h in "$1"/*.py; do
+    [ -e "$h" ] || continue
+    python3 "$h" --selftest >/dev/null 2>&1 || { printf 'selftest failed: %s\n' "$h"; hs_rc=1; }
+  done
+  return $hs_rc
+}
+
+gate_hook_selftests() {
+  gate_start "python hook selftests"
+  if hook_selftests hooks/python; then
+    gate_ok "python hook selftests"
+  else
+    gate_bad "python hook selftests"
+  fi
+}
+
 gate_reorient() {
   gate_start "reorient selftest"
   if bash scripts/reorient --selftest; then
@@ -474,13 +498,14 @@ run_all() {
   gate_reorient
   gate_link_skills
   gate_hooks
+  gate_hook_selftests
   gate_branch_names
   gate_attribution
   gate_pr_body
   gate_review_rounds
   gate_sbom
   gate_blog
-  printf '\n%s of 18 gates passed\n' "$pass_n"
+  printf '\n%s of 19 gates passed\n' "$pass_n"
   [ "$fail" -eq 0 ] || { echo "gates: FAILED"; return 1; }
   echo "gates: all passed"
   return 0
@@ -826,6 +851,14 @@ PY
   bad=$?
   ( cd "$tmp/hk-ok" && python3 "$hk" ) >/dev/null 2>&1
   plant_rejected $bad $? "hooks gate, planted case"
+
+  # Gate 19: a copy of hooks/python/ with one added hook whose selftest fails.
+  for d in hs-bad hs-ok; do mkdir -p "$tmp/$d" && cp hooks/python/*.py "$tmp/$d/"; done
+  printf 'import sys\nsys.exit(1)\n' > "$tmp/hs-bad/planted.py"
+  hook_selftests "$tmp/hs-bad" >/dev/null 2>&1
+  bad=$?
+  hook_selftests "$tmp/hs-ok" >/dev/null 2>&1
+  plant_rejected $bad $? "python hook selftests"
 
   # Gate 13: the rule's own selftest must fail when the ruleset's prefix list
   # drifts from the script's. The copy drops one prefix from the ruleset.
