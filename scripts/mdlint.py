@@ -447,7 +447,7 @@ def selftest():
         print('EXEMPT ok   frontmatter is not linted, and the same bytes in the '
               'body still fire MD009, MD010 and MD034')
     else:
-        print(f'EXEMPT FAIL frontmatter {sorted(fm_hits)}, body {sorted(body_hits)}')
+        print(f'PLANT FAIL  exempt: frontmatter {sorted(fm_hits)}, body {sorted(body_hits)}')
         ok = False
 
     # MD056 counts cells, not pipe characters. An escaped pipe is content, so
@@ -461,7 +461,7 @@ def selftest():
         print('EXEMPT ok   MD056 treats an escaped pipe as content and still '
               'fires on a real extra cell')
     else:
-        print(f'EXEMPT FAIL MD056 escaped {sorted(e)}, extra cell {sorted(x)}')
+        print(f'PLANT FAIL  exempt: MD056 escaped {sorted(e)}, extra cell {sorted(x)}')
         ok = False
 
     # A title key in the frontmatter satisfies MD041, per markdownlint's
@@ -473,7 +473,7 @@ def selftest():
     if 'MD041' not in a and 'MD041' in b:
         print('EXEMPT ok   a name key satisfies MD041, and its absence fires it')
     else:
-        print(f'EXEMPT FAIL MD041 with name {sorted(a)}, without {sorted(b)}')
+        print(f'PLANT FAIL  exempt: MD041 with name {sorted(a)}, without {sorted(b)}')
         ok = False
 
     # MD025 is scoped by path, so the same content must pass under skills/ and
@@ -484,7 +484,7 @@ def selftest():
     if 'MD025' not in inside and 'MD025' in outside:
         print('EXEMPT ok   MD025 is off under skills/ and on outside it')
     else:
-        print(f'EXEMPT FAIL MD025 inside {sorted(inside)}, outside {sorted(outside)}')
+        print(f'PLANT FAIL  exempt: MD025 inside {sorted(inside)}, outside {sorted(outside)}')
         ok = False
 
     # A blank line, a fenced block, then another blank line is not two
@@ -498,7 +498,7 @@ def selftest():
         print('EXEMPT ok   MD012 counts real consecutive blanks, not blanks '
               'separated by a fence')
     else:
-        print(f'EXEMPT FAIL MD012 across a fence {sorted(a)}, real pair {sorted(b)}')
+        print(f'PLANT FAIL  exempt: MD012 across a fence {sorted(a)}, real pair {sorted(b)}')
         ok = False
 
     # MD011 must not fire on Markdown Extra footnotes, which the published rule
@@ -509,7 +509,7 @@ def selftest():
     if 'MD011' not in fn and 'MD011' in rv:
         print('EXEMPT ok   MD011 skips a footnote and fires on a real reversal')
     else:
-        print(f'EXEMPT FAIL MD011 footnote {sorted(fn)}, reversal {sorted(rv)}')
+        print(f'PLANT FAIL  exempt: MD011 footnote {sorted(fn)}, reversal {sorted(rv)}')
         ok = False
 
     # Line numbers stay absolute. The defect is on line 7 of the file, and
@@ -519,7 +519,7 @@ def selftest():
     if nums == [8]:
         print('EXEMPT ok   a body line number is the real file line, not an offset')
     else:
-        print(f'EXEMPT FAIL MD010 reported at {nums}, expected [8]')
+        print(f'PLANT FAIL  exempt: MD010 reported at {nums}, expected [8]')
         ok = False
 
     # Edges, each one a rule's boundary rather than its centre. Every row is a
@@ -584,7 +584,7 @@ def selftest():
     clean = "# Title\n\nA paragraph.\n\n## Section\n\nMore text, see [the guide](g.md).\n"
     hits = check('<control>', clean)
     if hits:
-        print(f'CONTROL FAIL  clean input produced {hits}')
+        print(f'PLANT FAIL  control: clean input produced {hits}')
         ok = False
     else:
         print('CONTROL ok  clean input produces nothing')

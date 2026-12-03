@@ -32,10 +32,13 @@ url_class() {
     case "$url" in
         /*|./*|../*|file://*)  echo internal; return ;;
         ssh://*|git://*|http://*|https://*)
-            host="${url#*://}"; host="${host#*@}"
-            host="${host%%/*}";  host="${host%%:*}" ;;
-        *@*:*)  host="${url#*@}"; host="${host%%:*}" ;;
-        *:*)    host="${url%%:*}" ;;
+            # The address ends at the first /, ? or #, and a user part ends at
+            # its last @: that is how git, ssh and curl read it, so an @ in the
+            # path cannot stand in for the host.
+            host="${url#*://}"; host="${host%%[/?#]*}"; host="${host##*@}"
+            host="${host%%:*}" ;;
+        *:*)    # [user@]host:path, the host before the first colon
+            host="${url%%:*}"; host="${host##*@}" ;;
         *)      echo external; return ;;
     esac
     case "$host" in localhost|::1) echo internal; return ;; esac
@@ -101,6 +104,13 @@ _selftest() {
     check range-prefix-name external https://192.168.50.10.example.com/x.git
     check ten-prefix-name  external git@10.example.com:x.git
     check cgnat-prefix-name external ssh://100.64.0.1.attacker.net/x.git
+    check at-in-https-path external https://host.example/@192.168.1.1/x.git
+    check at-after-query   external 'https://host.example?@10.0.0.1/x'
+    check at-after-fragment external 'https://host.example#@10.0.0.1/x'
+    check at-in-ssh-path   external ssh://host.example/x@10.0.0.1/y
+    check at-in-scp-path   external host.example:x@10.0.0.1:y.git
+    check at-in-scp-abspath external host.example:/x@10.0.0.1:y.git
+    check user-and-password internal http://user:pw@10.0.0.1/x.git
     local got
     got="$(repo_level "$_RL_TMP/does-not-exist" 2>/dev/null)"
     if [ "$got" = external ]; then pass=$((pass+1)); [ -n "${RL_VERBOSE:-}" ] && printf '  ok   %-22s %s\n' missing-path "$got"
@@ -109,7 +119,7 @@ _selftest() {
     got="$(repo_level "$_RL_TMP/not-a-repo" 2>/dev/null)"
     if [ "$got" = external ]; then pass=$((pass+1)); [ -n "${RL_VERBOSE:-}" ] && printf '  ok   %-22s %s\n' not-a-repo "$got"
     else fail=$((fail+1)); printf '  FAIL %-22s want external got %s\n' not-a-repo "$got"; fi
-    echo "remote-level: $pass passed, $fail failed (18 cases, all three levels)"
+    echo "remote-level: $pass passed, $fail failed (25 cases, all three levels)"
     [ "$fail" -eq 0 ]
 }
 

@@ -346,6 +346,11 @@ gate_attribution() {
   gate_start "commit attribution hook"
   hook=${ATTR_HOOK:-.githooks/commit-msg}
   msg=$(mktemp) || { gate_bad "commit attribution hook: no scratch file"; return; }
+  # A missing cases file must fail, not leave the three sign-off cases to
+  # pass alone: n has to reach every case the file holds, plus those three.
+  cases=tests/attribution-cases.tsv
+  [ -r "$cases" ] || { gate_bad "commit attribution hook: $cases is not readable"; rm -f "${msg:?}"; return; }
+  want_n=$(( $(grep -cv '^\(#.*\)\{0,1\}$' "$cases") + 3 ))
   tab=$(printf '\t')
   n=0
   bad=0
@@ -361,7 +366,7 @@ gate_attribution() {
     if [ "$got" != "$want" ]; then
       printf '  wanted %s, got %s: %s\n' "$want" "$got" "$trailer"; bad=1
     fi
-  done < tests/attribution-cases.tsv
+  done < "$cases"
   # The sign-off rule: the author's own line passes, another person's or none
   # fails.
   for c in 'allow:Signed-off-by: Test Author <author@example.com>' \
@@ -378,7 +383,7 @@ gate_attribution() {
   done
   rm -f "${msg:?}"
   printf '  %s cases\n' "$n"
-  if [ "$n" -gt 0 ] && [ "$bad" -eq 0 ]; then
+  if [ "$n" -eq "$want_n" ] && [ "$bad" -eq 0 ]; then
     gate_ok "commit attribution hook"
   else
     gate_bad "commit attribution hook"
@@ -572,6 +577,17 @@ run_selftest() {
   # proves the .git exclusion works.
   # The output of the last run is kept in $tmp/gate.out for plant_rejected.
   run_gate() { ( cd "$1" && fail=0 && "$2" >"$tmp/gate.out" 2>&1; exit "$fail" ) }
+  # Gate 7's own selftest passes only on mdlint's success line with no
+  # PLANT FAIL, so a crash at any point fails it. The exit is not read: after
+  # its plants mdlint lints the tree, and findings there exit 1.
+  mdlint_selftest() { # $1 the mdlint.py to run; shows its output on failure
+    md=$(python3 "$1" --selftest 2>&1)
+    if printf '%s\n' "$md" | grep -q 'PLANT FAIL' ||
+       ! printf '%s\n' "$md" | grep -q '^selftest: all rules fired on their plants'; then
+      printf '%s\n' "$md" | grep -v '^PLANT ok' | head -n 8 | sed 's/^/  /'
+      return 1
+    fi
+  }
   mkdir -p "$tmp/g-bad/.git" "$tmp/g-ok/.git"
   printf 'text %s text\n' "$EM" > "$tmp/g-bad/a.md"
   printf 'text %s text\n' "$EM" > "$tmp/g-ok/.git/a.md"
@@ -925,6 +941,15 @@ PY
   ( fail=0; gate_attribution >/dev/null 2>&1; exit "$fail" )
   plant_rejected $bad $? "attribution gate, weakened hook"
 
+  # Gate 14 again: a tree with the hook and no cases file must fail, and the
+  # same tree with the cases file must pass.
+  mkdir -p "$tmp/attr-none/.githooks" "$tmp/attr-ok/.githooks" "$tmp/attr-ok/tests" \
+    && cp .githooks/commit-msg "$tmp/attr-none/.githooks/" && cp .githooks/commit-msg "$tmp/attr-ok/.githooks/" \
+    && cp tests/attribution-cases.tsv "$tmp/attr-ok/tests/"
+  run_gate "$tmp/attr-none" gate_attribution; bad=$?
+  run_gate "$tmp/attr-ok" gate_attribution
+  plant_rejected $bad $? "attribution gate, cases file missing"
+
   # The hooks checker's own selftest, on a copy that no longer counts a
   # missing event as a finding: its "no event" plant must then fail.
   mkdir -p "$tmp/hk-weak/scripts" "$tmp/hk-weak/tests" && cp -R hooks "$tmp/hk-weak/hooks" && cp tests/branch-guard-cases.tsv "$tmp/hk-weak/tests/"
@@ -940,9 +965,11 @@ PY2
   ( cd "$tmp/hk-ok" && python3 "$hk" --selftest ) >/dev/null 2>&1
   plant_rejected $bad $? "hooks checker selftest, a check weakened"
 
-  # Gate 16: a copy of the checker without its heading rule must fail its
-  # own selftest.
-  mkdir -p "$tmp/pb/scripts" && grep -v 'found.append(f"heading: ' scripts/check-pr-body > "$tmp/pb/scripts/check-pr-body"
+  # Gate 16: a copy of the checker without its heading rule, beside a copy of
+  # the template, must fail its own selftest. The rule's line becomes pass, so
+  # the copy still parses and fails on the heading cases only.
+  mkdir -p "$tmp/pb/scripts" "$tmp/pb/.github" && cp .github/pull_request_template.md "$tmp/pb/.github/" \
+    && sed 's/^\( *\)found\.append(f"heading: .*$/\1pass/' scripts/check-pr-body > "$tmp/pb/scripts/check-pr-body"
   python3 "$tmp/pb/scripts/check-pr-body" --selftest >/dev/null 2>&1
   bad=$?
   python3 scripts/check-pr-body --selftest >/dev/null 2>&1
@@ -1083,6 +1110,32 @@ PY
     plant_rejected $bad $? "gates.sh from another directory, cd removed"
   fi
 
+  # Gate 7's selftest step: a copy of mdlint that crashes in its selftest must
+  # be rejected and the real one accepted. Each runs in its own directory, so
+  # the lint that follows its plants reads nothing of this tree.
+  mkdir -p "$tmp/md-crash" "$tmp/md-ok" "$tmp/md-exempt" "$tmp/md-control" \
+    && cp scripts/mdlint.py "$tmp/md-ok/mdlint.py" || return 1
+  python3 - "$tmp/md-ok/mdlint.py" "$tmp" <<'PY3' || return 1
+import sys
+t = open(sys.argv[1]).read()
+d = sys.argv[2]
+for name, a, b in (("md-crash", "def selftest():\n", "def selftest():\n    raise RuntimeError('planted')\n"),
+                   ("md-exempt", "if not fm_hits and ", "if fm_hits and "),
+                   ("md-control", "hits = check('<control>', clean)", "hits = ['planted']")):
+    assert t.count(a) == 1, name
+    open(f"{d}/{name}/mdlint.py", "w").write(t.replace(a, b))
+PY3
+  ( cd "$tmp/md-crash" && mdlint_selftest ./mdlint.py ) >/dev/null 2>&1
+  bad=$?
+  ( cd "$tmp/md-ok" && mdlint_selftest ./mdlint.py ) >/dev/null 2>&1
+  plant_rejected $bad $? "mdlint selftest step, mdlint crashed"
+  # mdlint's selftest says its failures print as PLANT FAIL, since that is
+  # what gate 7 reads; a broken exemption and a dirty control must too.
+  ( cd "$tmp/md-exempt" && python3 ./mdlint.py --selftest 2>&1 ) | grep -q '^PLANT FAIL'
+  plant_found $? "mdlint selftest, a broken exemption printed as PLANT FAIL"
+  ( cd "$tmp/md-control" && python3 ./mdlint.py --selftest 2>&1 ) | grep -q '^PLANT FAIL'
+  plant_found $? "mdlint selftest, a dirty control printed as PLANT FAIL"
+
   printf '\n'
   [ "$plant_fail" -eq 0 ] || { echo "selftest: a gate could not be shown to fail. Do not trust a clean run."; return 1; }
   echo "selftest: all $plant_n planted positives fired."
@@ -1090,7 +1143,7 @@ PY
   echo "== gate 7 plants its own positives, one per rule =="
   # exit 1 here means findings in the tree, which run_all reports properly.
   # Only a plant failure is fatal to the selftest itself.
-  if python3 scripts/mdlint.py --selftest 2>&1 | grep -q 'PLANT FAIL'; then
+  if ! mdlint_selftest scripts/mdlint.py; then
     echo "selftest: an mdlint rule could not be shown to fire."
     return 1
   fi
