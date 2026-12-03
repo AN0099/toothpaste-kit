@@ -58,7 +58,7 @@ selftest() {
   out=$(bash "$0" "$tmp" 2>&1); rc=$?
   [ "$rc" -eq 0 ] && echo "ok   exits 0 on the example workspace" || { echo "FAIL exit $rc"; fails=$((fails+1)); }
   check "standing set read from the manifest"   '^STANDING 5 files, 0 over a week old, 0 defective'
-  check "queue found through the manifest"      '^QUEUE task-queue +0 tasks$'
+  check "starter task found through the manifest" '^QUEUE task-queue +1 tasks: pending 1$'
   check "no capture reported as none"           '^CAP  no session-\[0-9\]\*\.md in '
   check "flag register without Open says so"    '^FLAG threads-flagged.md has no Open section'
   check "mail off by default"                   '!^MAIL'

@@ -1,3 +1,10 @@
 {
-  "tasks": []
+  "tasks": [
+    {
+      "id": "TK-001",
+      "title": "Read index.md and verify that every standing file it lists exists.",
+      "status": "pending",
+      "assignee": null
+    }
+  ]
 }
