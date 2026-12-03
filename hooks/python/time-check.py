@@ -74,6 +74,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 
 SLACK = 2  # minutes
 PLACEHOLDER = re.compile(r"(?<![\w:])([01]?\d|2[0-3]):[0-5xX][xX](?!\w)")
@@ -100,12 +101,47 @@ PY_WRITE = re.compile(r"\bopen\([^)]*['\"]([wax][bt+]*|r[bt]*\+[bt]*)['\"]|\.wri
 HEREDOC = re.compile(r"(<<-?\s*(['\"]?)(\w+)\2[^\n]*\n).*?^\s*\3\s*$", re.M | re.S)
 # Not seen: a backslash-escaped quote outside quotes (`it\'s`) pairs with a later quote and can
 # hide a redirect between them (aide r105 070.7, accepted as rare).
-QUOTED = re.compile(r"'[^']*'|\"(?:[^\"\\]|\\.)*\"")
+
+
+def strip_quoted(s):
+    """Each quoted string replaced by Q, in one pass (CodeQL: the regex this replaces was
+    quadratic on an unclosed quote). A double quote that never closes leaves the rest of the
+    text as it is, so a redirect after it still counts: that can only add a block, never hide one."""
+    out, i, n = [], 0, len(s)
+    while i < n:
+        c = s[i]
+        if c == "'":
+            j = s.find("'", i + 1)
+            if j >= 0:
+                out.append("Q"); i = j + 1; continue
+        elif c == '"':
+            j = i + 1
+            while j < n and s[j] != '"':
+                j += 2 if s[j] == "\\" else 1
+            if j < n:
+                out.append("Q"); i = j + 1; continue
+            out.append(s[i:]); break
+        out.append(c); i += 1
+    return "".join(out)
 # 106.6: an ISO date-time. The T before the hour defeats HHMM's lookbehind, so this is read
 # on its own, in sources only. Group 7 is the offset: none (local), Z, or +HH:MM / +HHMM.
 ISO = re.compile(r"\b(\d{4})-(\d{2})-(\d{2})T([01]\d|2[0-3]):([0-5]\d)(?::([0-5]\d)(?:\.\d+)?)?"
                  r"(Z|[+-]\d{2}:?\d{2})?(?![\w:+-])")
-RECORD_NAME = re.compile(r"[\w./~$-]+\.(md|json|jsonl|yaml|yml|txt)\b")
+_NAME_RUN = re.compile(r"[\w./~$-]+")
+_RECORD_TAIL = re.compile(r"\.(md|json|jsonl|yaml|yml|txt)\b")
+
+
+def record_names(text):
+    """Record file names in the text: in each run of path characters, the longest prefix ending
+    in a record extension. Linear, where the single regex it replaces was quadratic (CodeQL)."""
+    out = []
+    for run in _NAME_RUN.findall(text):
+        last = None
+        for last in _RECORD_TAIL.finditer(run):
+            pass
+        if last and last.start() > 0:
+            out.append(run[:last.end()])
+    return out
 
 
 def _texts(content):
@@ -284,8 +320,8 @@ def bash_writes_record(cmd):
     tracked/index.md (10-19) and a round note draft (10-20) through Bash."""
     if re.search(r"\bqueue-set\b", cmd):  # writes a task queue, named only by the task id
         return True
-    shell = QUOTED.sub("Q", HEREDOC.sub(lambda m: m.group(1) + "H", cmd))
-    return bool((BASH_SHELL_WRITE.search(shell) or PY_WRITE.search(cmd)) and RECORD_NAME.search(cmd))
+    shell = strip_quoted(HEREDOC.sub(lambda m: m.group(1) + "H", cmd))
+    return bool((BASH_SHELL_WRITE.search(shell) or PY_WRITE.search(cmd)) and record_names(cmd))
 
 
 def bash_record_files(cmd, cwd):
@@ -294,8 +330,8 @@ def bash_record_files(cmd, cwd):
     Their text is a rule 3 source, as the target file is for Write and Edit. A record file the
     command only reads counts too; its times are on disk for any tool to show."""
     out = []
-    for m in RECORD_NAME.finditer(cmd):
-        p = os.path.expanduser(m.group(0))
+    for name in record_names(cmd):
+        p = os.path.expanduser(name)
         p = p if os.path.isabs(p) else os.path.join(cwd or os.getcwd(), p)
         if os.path.isfile(p):
             out.append(p)
@@ -677,6 +713,16 @@ def selftest():
     for p in (tr, target):
         os.unlink(p)
     os.rmdir(d)
+    # CodeQL's polynomial-regex alerts: an unclosed quote before many escaped quotes, and a long
+    # run of $, each read in well under the hook's time where the old patterns took seconds.
+    for label, cmd in (("unclosed quote, many escaped quotes", 'echo "' + '\\"' * 20000),
+                       ("long run of $", "cat " + "$" * 40000)):
+        t0 = time.monotonic()
+        bash_writes_record(cmd)
+        bash_record_files(cmd, "/")
+        ok = time.monotonic() - t0 < 0.5
+        bad += not ok
+        print("%s  %s" % ("ok  " if ok else "FAIL", "linear time: " + label))
     print("selftest: %d failure(s)" % bad)
     return 1 if bad else 0
 
