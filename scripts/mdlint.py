@@ -67,7 +67,8 @@ and each maps to a WCAG technique in docs/document-accessibility.md:
   MD001, MD025, MD041 -> G141, H42, G88, F25   heading structure and title
   MD045               -> G100, G82             text alternative for an image
   MD059, MD034        -> G91, H30, F84         link purpose from the link text
-  MD056               -> H51, F91              table markup and headers
+  MD056               -> H51                   table column count; F91, a missing
+                                               header separator, is not checked
 
 Five scoping rules, none of which loosens a rule, and each with a paired
 positive in --selftest so that a rule not firing is distinguishable from a rule
