@@ -27,6 +27,10 @@ skill lives in that skill's own `CHANGELOG.md`.
   optional arguments, defaulting to today's paths, and gains a `--selftest`; `docs/quickstart.md`
   gains a subsection after step 2 for an existing clone or a given folder, which refuses to copy
   over a destination that exists. Fixes #172 and #173.
+- `gates.yml` and `nightly.yml` gain a `notify-failure` job that posts to the project's chat
+  channel when the gates fail on a push to main or the weekly run fails, through the
+  `CHAT_FAILURE_WEBHOOK` repository secret. With the secret unset, the job says so and passes.
+  The repository's chat webhook no longer carries check results.
 
 ### Changed
 

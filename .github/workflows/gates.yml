@@ -85,3 +85,34 @@ jobs:
             'dependabot[bot]:dependabot/'*) echo "Dependabot branch, exempt"; exit 0 ;;
           esac
           ./scripts/check-branch-name "$HEAD_REF"
+
+  # Posts to the project's chat channel when the gates fail on a push to
+  # main. The repository's chat webhook sends pull request, review, issue and
+  # release events only: a message for every passing check buried the ones
+  # a person had to act on, and a channel nobody reads alerts nobody. A
+  # failure on a pull request shows on the pull request; a failure on main
+  # has no pull request to show on.
+  # With the CHAT_FAILURE_WEBHOOK secret unset, this job says so and passes.
+  notify-failure:
+    needs: gates
+    if: failure() && github.event_name == 'push'
+    permissions: {}
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      # Every value reaches the script through env, never pasted into the
+      # command. jq builds the JSON, so no value can break out of it.
+      - name: Post the failure to the chat channel
+        env:
+          WEBHOOK: ${{ secrets.CHAT_FAILURE_WEBHOOK }}
+          WORKFLOW: ${{ github.workflow }}
+          REF: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then
+            echo "CHAT_FAILURE_WEBHOOK is not set, so no notice was sent"
+            exit 0
+          fi
+          jq -n --arg c "$WORKFLOW failed on $REF at ${SHA:0:7}: $RUN_URL" '{content: $c}' |
+            curl --fail --silent --show-error -H 'Content-Type: application/json' --data @- "$WEBHOOK"
