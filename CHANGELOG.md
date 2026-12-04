@@ -66,6 +66,9 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 ### Fixed
 
+- `CONTRIBUTING.md`, "Submitting a pull request", step 1 covers a clone made directly from
+  this repository, as the quickstart makes: rename its `origin` to `upstream` and add the fork
+  as `origin`, so step 4's push reaches the fork.
 - Four documents no longer claim what the kit lacks. `docs/acmm.md` says the commit-msg
   hook checks the `Assisted-by:` and `Agent-` trailers, not that it refuses them;
   `docs/control-layers.md` says its `just` recipes and credential scan come from the working

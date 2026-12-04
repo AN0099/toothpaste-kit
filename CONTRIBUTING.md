@@ -155,6 +155,15 @@ A contributor without push access to this repository, which is everyone but the 
    git config core.hooksPath .githooks
    ```
 
+   If you already cloned this repository directly, as `docs/quickstart.md` step 2 does, its `origin` is this repository, so a push to `origin` would go here rather than to your fork. Rename that remote to `upstream` and add your fork as `origin` instead of cloning again:
+
+   ```sh
+   git remote rename origin upstream
+   git remote add origin https://github.com/<you>/toothpaste-kit.git
+   git fetch upstream
+   git config core.hooksPath .githooks
+   ```
+
 2. Choose the base branch. Work is based on the newest `sync/staging-*` branch when one exists, and on `main` when none does. List them:
 
    ```sh
