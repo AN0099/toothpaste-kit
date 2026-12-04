@@ -7,6 +7,9 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 ### Added
 
+- `hooks/python/cred-fetch-gate.py`, a PreToolUse hook that refuses a `gh api`, `curl` or
+  `wget` read of a credential-bearing GitHub object unless a `-q` selector limits the output
+  to safe fields, and refuses `gh auth token`. It fails closed on an internal error.
 - `reorient --portable` skips the Claude Code user settings and shell process
   probes and marks both PIN and TASK as skipped. Fixes #169.
 - `docs/partial-captures.md` gains a Verification handoff form a second party can rerun, and
