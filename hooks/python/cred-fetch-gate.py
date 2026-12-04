@@ -43,6 +43,7 @@ import re
 import shlex
 import subprocess
 import sys
+from urllib.parse import urlsplit
 
 CRED_PATH = re.compile(r"/(hooks|keys|secrets|access_tokens|registration-token|remove-token)(/|\b|$)")
 SAFE = ("id", "events", "active", "name", "type", "created_at", "updated_at")
@@ -94,9 +95,24 @@ def check_gh_api(args):
     return None
 
 
+def github_cred_url(word):
+    """True when word is a URL on api.github.com whose path names a credential object.
+
+    The host is parsed and compared exactly, so case, a trailing dot or the
+    name appearing elsewhere in the URL neither hides nor fakes it. curl and
+    wget accept a URL with no scheme, so one is supplied before parsing."""
+    url = word if "://" in word else "https://" + word
+    try:
+        parts = urlsplit(url)
+        host = (parts.hostname or "").rstrip(".")
+    except ValueError:
+        return False
+    return host == "api.github.com" and bool(CRED_PATH.search(parts.path))
+
+
 def check(cmd):
     """Return what was refused, or None when the command may run."""
-    if "gh" not in cmd and "api.github.com" not in cmd:
+    if "gh" not in cmd and "api.github.com" not in cmd.lower():
         return None
     for seg in segments(cmd):
         words = [w for w in seg if not re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", w)] or seg
@@ -109,7 +125,7 @@ def check(cmd):
                 return hit
         if words and words[0] in ("curl", "wget"):
             for w in words[1:]:
-                if "api.github.com" in w and CRED_PATH.search(w):
+                if github_cred_url(w):
                     return w
     return None
 
@@ -144,6 +160,9 @@ BLOCK = [
     "gh auth status --show-token",
     "curl -s https://api.github.com/%s/hooks" % R,
     "x=1 gh api %s/hooks" % R,
+    "curl -s https://API.GITHUB.COM/%s/hooks" % R,
+    "curl -s api.github.com/%s/keys" % R,
+    "wget -qO- https://api.github.com./%s/hooks" % R,
 ]
 ALLOW = [
     "gh api %s/hooks -q '.[] | {id, events}'" % R,
@@ -155,6 +174,8 @@ ALLOW = [
     "gh auth status",
     "echo 'gh api repos/x/hooks is refused by the gate'",
     "ls -la",
+    "curl -s https://example.com/?next=api.github.com/%s/hooks" % R,
+    "curl -s https://api.github.com/%s/pulls" % R,
 ]
 
 
