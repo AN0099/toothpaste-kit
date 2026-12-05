@@ -53,6 +53,9 @@ skill lives in that skill's own `CHANGELOG.md`.
 - `docs/releasing.md`: a release's pull request opens only after the cutoff
   decision (go, defer, split or abandon), since opening it says the release is
   going.
+- `docs/releasing.md`: at the cutoff the staged release moves into a checked
+  patch file, so the working checkout stays free, and the next release's
+  shared branch `sync/staging-X.Y.0` opens the same day.
 - `scripts/reflow-md.py`'s selftest covers writing a file, not only `--check`.
 - `document-standards` gains a Findings and Sources section, fourteen writing patterns, a
   facts-unchanged check in its pre-flight checklist and a Generic Conclusions
