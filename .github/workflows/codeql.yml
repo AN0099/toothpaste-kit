@@ -1,0 +1,60 @@
+# SPDX-FileCopyrightText: 2026 Aidan Naveja
+#
+# SPDX-License-Identifier: Apache-2.0
+
+name: codeql
+
+# CodeQL code scanning for the two languages this repository holds: Python
+# (scripts/, skills/) and GitHub Actions (.github/workflows/). Results go to
+# the repository's code scanning alerts.
+#
+# This replaces CodeQL default setup, which never ran on a Dependabot pull
+# request here, so those requests waited on the required checks forever.
+# Default setup must be switched off in the repository's code security
+# settings: while it is on, GitHub refuses uploads from this workflow.
+#
+# The check names, Analyze (python) and Analyze (actions), are required
+# status checks in the default branch ruleset. Renaming the job or a
+# language changes them, and the ruleset then waits for a check that never
+# runs.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 7 * * 2"
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: Analyze (${{ matrix.language }})
+    timeout-minutes: 30
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Upload the results to code scanning. A Dependabot run starts with a
+      # read-only token, and this key raises it.
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [python, actions]
+    steps:
+      # Pinned by commit SHA, read from the upstream v7.0.1 and v4.39.4
+      # tags (docs/security-posture.md row 3.7); Dependabot moves the SHA
+      # and the version comment together.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+
+      - uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with:
+          category: /language:${{ matrix.language }}
