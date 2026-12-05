@@ -4,7 +4,7 @@ Status: adopted. Standing convention governing Claude-tier faculty-dispatch deci
 
 ## Scope
 
-This rule governs a decision one level below the lead's task assignment. The lead's task assignment gives work to the lead, a worker, or the operator only; it does not dispatch to vendor faculties directly. This rule is what a Claude-tier agent applies *after* receiving an assigned task, to decide how to execute it: directly, through a drafting model, through a broader-cluster faculty (chatgpt/gemini/deepseek/perplexity), or through a local model once active. It serves the adopted vendor-agnostic architecture principle by making that choice mechanical rather than case-by-case.
+This rule governs a decision one level below the lead's task assignment. The lead's task assignment gives work to the lead, an aide, a minion, or the operator only; it does not dispatch to vendor faculties directly. This rule is what a Claude-tier agent applies *after* receiving an assigned task, to decide how to execute it: directly, through a drafting model, through a broader-cluster faculty (chatgpt/gemini/deepseek/perplexity), or through a local model once active. It serves the adopted vendor-agnostic architecture principle by making that choice mechanical rather than case-by-case.
 
 Four gates, checked in order. The first gate that produces a terminal answer ends the check; later gates are not consulted once a hard stop fires.
 
@@ -29,7 +29,7 @@ Checked in this order; first match wins:
 1. **Live or current external data** (prices, news, real-time verification) → Perplexity. Give it a single bounded ask (question, expected artifact, source targets, stop condition), not an open research list, per its operating-mode constraint. Trivial lookups go to the dispatching agent's own web_search instead, to preserve Perplexity's quota for cases where a shallow wrong answer would be costly.
 2. **Large-document first-pass distillation or Google-ecosystem integration** → Gemini.
 3. **Structured-output/tool-integration transformation** outside the agent's own tool access → ChatGPT.
-4. **Tool-call execution or file-write against the live repo** → the Claude-tier agent itself (the lead or a worker), never a faculty. No faculty currently holds tool-call trust: drafting models have no tool-call layer by design (markdown output, moved by human relay). This is a standing exclusion, not a per-task judgment.
+4. **Tool-call execution or file-write against the live repo** → the Claude-tier agent itself (the lead, an aide or a minion), never a faculty. No faculty currently holds tool-call trust: drafting models have no tool-call layer by design (markdown output, moved by human relay). This is a standing exclusion, not a per-task judgment.
 5. **None of the above** (pure generation, drafting, or formalization from context already on hand) → proceed to Gate 2.
 
 ## Gate 2: Cost/tier assignment
@@ -41,7 +41,7 @@ Reached only for pure-generation tasks that cleared Gate 1 without a special cap
 - **Inactive (current state):** route to a drafting model when the generation volume is worth the round-trip; route to the agent's own direct generation when it isn't. That size threshold is a separate open question and this rule does not resolve it.
 - **Active:** route standard generation to the local model first (no quota cost); a smaller local model only for lightweight structured-output fallback. Reserve the drafting model for cases where local's output has already shown insufficient quality for the task at hand.
 
-Whether a local model is dispatched only through the lead, or by workers directly, is each installation's decision.
+Whether a local model is dispatched only through the lead, or by aides or minions directly, is each installation's decision.
 
 ## Gate 3: Trust-label assignment
 

@@ -291,10 +291,12 @@ Stated so they are visible rather than implied.
 - `interaction-manual.md`: the human half of the division described above.
 - `accessibility.md`: why automation is load-bearing here beyond ordinary convenience.
 - `interface-contract.md`: the vocabulary the human uses to drive layers 3 and 5.
-- A design note on gates versus review prompts, held in the provenance layer, reached the layer 3
-  and layer 4 distinction independently from measurement rather than from this model. Its two
-  recorded failure modes are textbook: a gate that tripped its own rule is a shared-channel failure,
-  and a gate matching the right token in the wrong position is a spurious trip.
+- `../skills/session-close/CHANGELOG.md`, section v3: the measurement that reached the layer 3 and
+  layer 4 distinction independently of this model. It records both textbook failure modes: a dash
+  check that looked for one of the two banned characters and reported clean on every file carrying
+  the other, and a wider pattern that matched the
+  right token in the wrong position (`Mar 15 - Aug 30`), a spurious trip. The em dash hook rule
+  records the third: a gate whose own rule file trips it is a shared-channel failure.
 
 <!--
 SPDX-FileCopyrightText: 2026 Aidan Naveja

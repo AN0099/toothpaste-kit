@@ -65,7 +65,7 @@ the operator authorizes execution.
 
 ## Sensitivity tiering
 
-The scheme sorts material into four tiers by audience, with physical isolation as the primary control rather than filesystem permissions. Two axes are tracked separately: who may read a thing, and whether a system may retain it at all.
+The scheme sorts material into four tiers by audience; their names are your own, and "restricted" in the skills means the fourth. Physical isolation is the primary control rather than filesystem permissions. Two axes are tracked separately: who may read a thing, and whether a system may retain it at all.
 
 The content-depth principle is what makes the tiers mean anything. The lower two tiers carry almost nothing sensitive regardless of how wide the audience is, because the concern there is optics rather than access. The third carries operational behavior with entities abstracted into categories. Only the fourth carries actual reasoning and real named entities.
 

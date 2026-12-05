@@ -105,8 +105,9 @@ this question was asked.
 - **Two mirrored variants, or one that is mechanically mirrorable.** Handedness is not predictable
   and a single-hand layout that assumes the left excludes half its users.
 - **Same-hand digraphs throughout**, which is the exact inverse of the current rule. One hand's home
-  row is five keys, giving five singles and twenty-five ordered pairs, so twenty-eight commands fit
-  inside one hand's home position with two to spare before any three-key code is needed.
+  row is five keys under four fingers, giving five singles and eighteen ordered pairs that do not
+  repeat a finger, so twenty-three commands fit in one or two keys and at least five need a three-key
+  code.
 - **Inward rolls preferred, same-finger repeats forbidden.** With four usable fingers on five keys
   this constrains harder than the two-handed case and is the part that needs real care.
 - **Sequential, never chorded.** Simultaneity is the thing a single hand cannot cheaply do.

@@ -122,8 +122,8 @@ discovered by a reader:
   and `--selftest` plants a positive for every rule before a clean run is
   trusted.
 - **The output side, produced artifacts** (PDF/UA and the document pipeline),
-  is not covered in this repository, and `docs/accessibility.md` section 8 names
-  it as a gap. This document covers Markdown only and does not stand in for it.
+  is not covered in this repository; `docs/accessibility.md` names it as a gap
+  in its cross-references. This document covers Markdown only and does not stand in for it.
 
 ## Cross-references
 
