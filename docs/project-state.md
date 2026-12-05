@@ -53,85 +53,6 @@ Two skill families are specced and not yet built:
   being safe to publish.
 - **content-pipeline**: note-mining, public-writing register, and publishing workflow.
 
-## Recent changes
-
-The changes up to 0.1.0. Each later release has its own section below, newest first;
-`CHANGELOG.md` is the full log.
-
-- **0.1.0 release preparation.** `docs/releasing.md` added, holding the versioning scheme and a
-  signed-tag procedure that separates a GitHub signing key from an authentication key.
-  `docs/security-posture.md` added as the authoritative per-row posture record, and it owns the
-  section stating what the README's badges claim and what they do not. `GOVERNANCE.md`,
-  `.github/dependabot.yml` and the `gates.yml` workflow added. `README.md` gained a badge line and
-  an accessibility paragraph directly below it, so a reader meets the evidence before the claims.
-- `scripts/mdlint.py` no longer diverges from markdownlint on MD056. It counted raw pipe
-  characters, so a correctly escaped GFM cell read as an extra column and following the rule could
-  not make a file clean. markdownlint 0.41.1 counts micromark table tokens instead, which was read
-  out of its `lib/md056.mjs` rather than recalled. An escaped pipe is now removed before counting,
-  with a paired selftest that also proves the rule still fires on a real extra cell. Found by
-  second-party review.
-- The orchestration event schema now requires a `capability` profile and the `regime` derived from
-  it, and treats `surface` as an optional namespaced string resolved against a new `registry/`
-  directory. Human agents carry `kind` and a `role` of `relay` or `participant`, which retires the
-  two human members of the old surface enum and with them the meaningless combination `kind: llm`
-  with `surface: human-relay`. Every registry entry carries `confidence`, `verified_on`, and
-  `sources`, so a capability claim about a product that ships weekly has its own expiry date.
-  `anthropic.json` holds eight surfaces; `openai.json`, `google.json`, and `local.json` are empty and
-  are the intended first-contribution surface. Reasoning in `orchestration/changelog.md`.
-- `surface-regimes` went to v3, deriving regime from the capability profile and re-keying its
-  activation table from seven product-name rows to three regime rows. No activation decision changed
-  for any of the seven original rows. The Failure-Mode Note carried forward verbatim.
-- `orchestration/ingestion/` lost a duplicate. `VENDOR-AGNOSTIC-DIGEST-SPEC-UPGRADE.md` was a strict
-  superset of its base file and was folded into it, which also picked up a typo fix and a run-on
-  that had swallowed a heading.
-- `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CITATION.cff`, `.github/ISSUE_TEMPLATE/` (four files) and
-  the `README.md` Contributing section are **committed**. The code of conduct's reporting contact
-  is a real address.
-
-- `redaction-gate` went to v2.1, carrying a fix and a feature. The fix restores a Step 4 rule that
-  was present in the maintainer's working copy and described in the CHANGELOG while being absent
-  from the published skill: a redaction is proposed only where the content is unnecessary, and a
-  load-bearing finding halts and warns instead. It was dropped by the pass that generalized the
-  skill for publication, alongside a dated internal statistic that was correctly removed. Anyone
-  running the published skill before v2.1 had a gate weaker than its own documentation. The feature
-  is a Step 3 derived-values check: a corpus pass matches strings, so it cannot see a value computed
-  from restricted content rather than copied out of it, and the check is syntactic rather than an
-  index of known digests, since building that index would assemble the thing it exists to control.
-- The two procedure skills are no longer maintained as separate local copies. `session-close` and
-  `redaction-gate` were real directories in the maintainer's skills folder, diverging from the
-  published versions; both are now symlinks like the other seven, so this repo is the single source
-  for all nine. The `redaction-gate` defect above was found by diffing those copies while retiring
-  them, which is the only reason it surfaced.
-- `session-close` now names `CLAUDE.md` as the place a tree should say where its standing-files list
-  lives. The generic instruction told the reader to substitute their own list and never said where
-  the list should be recorded, which left the pointer nowhere once the tree-specific copy was gone.
-
-- Published. The repository was deleted and recreated to clear AI attribution trailers from three
-  commits, since force-pushed commits stay reachable on GitHub by SHA. Three enforcement layers are
-  built: `.claude/settings.json` suppressing the trailers at source, an opt-in `commit-msg` hook,
-  and a `commit-attribution` workflow. The first two are bypassable by anyone who has not opted in.
-  The third binds only while it is set as a required status check in a ruleset on the default
-  branch, and it is: ruleset `23662331`, read from the rulesets API on 2026-10-30, binds the
-  `commit-attribution` context, with `dco` and `pr-body` beside it. Pull request #72 gave the
-  three jobs those names; each had been the unnamed job `check`.
-  `docs/security-posture.md` owns that row. See also `CONTRIBUTING.md`.
-- `docs/standing-documents.md` added, describing the document set `redaction-gate` and
-  `session-close` assume. Structure and mechanics are shared; contents are not.
-- `README.md`'s framing section rewritten around determinism rather than around fusion being
-  impossible, and the accessibility consequence stated as fitment rather than accommodation.
-
-- A full-repo audit found six inaccuracies and fixed them. The largest: `commands` routed to
-  sixteen per-command files that never existed in any commit. `README.md` still pointed at the
-  pre-reorganization schema paths. `skill-discovery` counted the family as six skills.
-- `document-standards` went to v4 (labelled v2 at the time). Two instructions in it could not be
-  followed as written, and a third case, a request too underspecified to generate against, had
-  no rule at all. Found by running the skill against live document tasks. See that skill's
-  `CHANGELOG.md`.
-- The `lib-*` reference-library toolchain moved out of this repo. It served the maintainer's
-  personal knowledge base rather than the kit, and now lives alongside that.
-- `README.md`, `CONTRIBUTING.md`, and `philosophy.md` were rewritten. The old versions carried
-  operational detail that belonged elsewhere and pointed at files this repo does not contain.
-
 ## Known gaps
 
 - No eval suite for the skills in this repo (TK-069). An eval harness covering
@@ -143,13 +64,11 @@ The changes up to 0.1.0. Each later release has its own section below, newest fi
 - No drift detection for this repo's own documents (TK-070). A checker exists that records a source path
   and a content hash next to a claim and rehashes on demand, reporting whether
   a claim's source is current, moved, changed, or gone. It is deterministic, costs no tokens, and is
-  not ready to ship here. The full-repo audit that found six inaccuracies above is the kind of pass
-  it is meant to make unnecessary.
+  not ready to ship here. A manual full-repo audit is the kind of pass it is meant to make
+  unnecessary.
 - **Closed 2026-09-19: 0.1.0 is released.** Tag `v0.1.0`, six badges on the README, and the
   `identifiers` block in `CITATION.cff` filled with the Zenodo concept DOI rather than left
-  commented. This bullet previously named the release as the critical path for the security
-  posture work; that path is now walked, so what follows is what the release left open rather
-  than what it blocks.
+  commented. What follows is what the release left open.
   - **The OpenSSF Best Practices Badge reads 97 percent.** Project 14726. Exactly
     two criteria are short, `know_secure_design` and `know_common_errors`, both `MUST` and both
     marked Unmet by choice pending an assessment rather than left unanswered. The figure was

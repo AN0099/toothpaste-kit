@@ -1,6 +1,6 @@
 # Interface Contract
 
-**Status: working document, effort in flight.** Machine-facing half of a pair; the
+**Status: working document. Items 5-3, 5-4 and 5-5 are open; when they close, this file is deleted.** Machine-facing half of a pair; the
 human-facing half is `interaction-manual.md`.
 
 **This document is not normative and is designed to be deleted.** `skills/working-preferences/SKILL.md`
@@ -11,7 +11,7 @@ would create exactly the drift the pairing is meant to avoid.
 
 ## 1. What the contract covers
 
-Three surfaces, which had never been described together:
+Three surfaces, described together here:
 
 1. **Command vocabulary.** Twenty-eight closed commands, defined in `working-preferences`, indexed in
    `skills/commands`.
@@ -20,8 +20,8 @@ Three surfaces, which had never been described together:
 3. **Input syntax.** How a message is segmented into tasks and qualifiers, and how the model should
    parse it.
 
-Item 3 is the one worth noticing. The separators had been used consistently for the whole life of the
-project and no document described them, so every session rediscovered them by inference or failed to.
+Item 3 is the one worth noticing. A session that has not read section 4 or `house-preferences` has to
+infer the separators.
 
 ## 2. Status
 
@@ -46,10 +46,9 @@ which removes the need for a sigil. A bare letter inside prose is the letter.
 descending command frequency with the hands alternating down the list. Every two-key code takes one
 key from each hand. No code repeats a finger.
 
-3-3. **The first version was wrong, and the reason it was wrong is the reusable part.** It assigned
-the most frequent command to the strongest finger, which is correct general ergonomics. It was the
-wrong answer because it put the highest-frequency command on the operator's worse hand, and nothing
-in keyboard theory could have revealed that. Three of its two-key codes were same-hand as well.
+3-3. **The strongest finger is not always the right home for the most frequent command.** General
+ergonomics puts it there, which can place it on the user's weaker hand, and nothing in keyboard
+theory reveals that. No two-key code is same-hand.
 
 3-4. **The rule this yields:** a strain-reduction design cannot be derived from the interface alone.
 It requires the specific body it is for, and asking costs one question. A design that looks correct
@@ -72,16 +71,9 @@ Full statement is in `house-preferences`. The shape, for orientation:
 ## 5. Open items
 
 5-1. ~~**`skills/commands/SKILL.md` still lists only the ALLCAPS forms.**~~ **Closed.** The index
-now carries every command with its code. It had also fallen two commands behind the vocabulary
-before the retiering, listing seventeen while `working-preferences` defined nineteen, which is the
-drift this pairing exists to catch.
+now carries every command with its code.
 
-5-2. **The `# Format` rule requiring three follow-up questions after every response was not being
-honoured during the session that wrote this document.** Found by reading the skill in order to edit
-it, which is the only reason it surfaced. Two readings are possible and they lead to different fixes:
-the rule is live and compliance lapsed, or the rule has fallen out of use and should be retired. It
-is the operator's call and it is not made here.
-
+5-2. ~~**The `# Format` rule requiring three follow-up questions after every response.**~~ **Closed.**
 Resolved in `working-preferences` v8: the `# Format` section is gone, and Questions and Answers
 asks up to three questions, a ceiling rather than a quota.
 
@@ -97,8 +89,7 @@ built.**
 user that is not a neutral property, it is a hard failure. Every two-key code requires both hands
 and none of them can be typed. The singles are split between the hands, so some sit on the wrong side. The feature and
 the defect are the same design decision, which is the useful part of this flag: an accessibility
-choice made for one body can exclude another, and hand balance looked unambiguously correct until
-this question was asked.
+choice made for one body can exclude another.
 
 *What a variant needs.*
 
