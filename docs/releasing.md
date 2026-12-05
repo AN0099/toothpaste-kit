@@ -126,6 +126,19 @@ falls on every second Tuesday from that date.
   a PATCH correcting it can be cut from `main` as it stands. Work for the next
   release waits on its own branch. Merged earlier, it would ride along in any
   patch, or the patch would have to start from the tag instead.
+- **At the cutoff, the release moves into a patch file.** Once the release
+  edits are staged and have passed the gates and the redaction pass, save them
+  with `git diff --cached --binary > release-X.Y.Z.patch`. Apply the patch in
+  a scratch worktree at the same base, check that `git write-tree` there gives
+  the same tree as the staged index, and record the patch's sha256. The
+  working checkout is then free for the next release's work. On review day the
+  patch goes back onto `release/X.Y.Z` with `git apply --index`, before the
+  release commit.
+- **The next release's shared branch opens at the cutoff.**
+  `sync/staging-X.Y.0` is cut from `main` and pushed the same day. Each change
+  for the next release goes on its own small branch and merges into the shared
+  branch by pull request. When the watch ends, `main` is merged into the shared
+  branch, and one pull request takes it to `main`.
 
 **A release is not owed because the date arrived.** Each published release mints
 a permanent Zenodo version DOI, so a review that finds nothing coherent to
