@@ -7,6 +7,9 @@ the steps after it assume it worked.
 Steps 1 through 4 set up the workspace. Steps 5 and 6 cover both an
 interactive Claude Code session and an agent running in another harness.
 [The installing guide](installing.md) covers other ways to install.
+To try the kit without installing its dependencies on your machine, run
+these steps inside [the starter container](../containers/starter/README.md),
+which holds them all and needs only Podman on the host.
 
 ## What you will have at the end
 

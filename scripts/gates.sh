@@ -350,12 +350,12 @@ gate_attribution() {
   # pass alone: n has to reach every case the file holds, plus those three.
   cases=tests/attribution-cases.tsv
   [ -r "$cases" ] || { gate_bad "commit attribution hook: $cases is not readable"; rm -f "${msg:?}"; return; }
-  want_n=$(( $(grep -cv '^\(#.*\)\{0,1\}$' "$cases") + 3 ))
   tab=$(printf '\t')
+  want_n=$(( $(grep -cv -e '^#' -e '^$' -e "^expect$tab" "$cases") + 3 ))
   n=0
   bad=0
   while IFS= read -r line || [ -n "$line" ]; do
-    case "$line" in ''|'#'*) continue ;; esac
+    case "$line" in ''|'#'*|"expect$tab"*) continue ;; esac
     want=${line%%"$tab"*}
     trailer=${line#*"$tab"}
     # %b splits a case of several trailers joined by \n into lines.

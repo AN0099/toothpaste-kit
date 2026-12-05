@@ -7,6 +7,8 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 ### Added
 
+- `tests/README.md` describes the two case tables and their columns.
+
 - `hooks/python/cred-fetch-gate.py`, a PreToolUse hook that refuses a `gh api`, `curl` or
   `wget` read of a credential-bearing GitHub object unless a `-q` selector limits the output
   to safe fields, and refuses `gh auth token`. It fails closed on an internal error.
@@ -37,6 +39,14 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 ### Changed
 
+- `README.md` gives the stage as alpha, from pre-alpha; `docs/releasing.md` follows, so the
+  experimental-skill exemption and the schema rule keep their meaning.
+- `tests/attribution-cases.tsv` and `tests/branch-guard-cases.tsv` open with a header row and
+  carry no comment lines, a double quote in a field written quoted, so GitHub renders both as
+  tables; `scripts/check-hooks.py` reads them as tab-separated values, and `REUSE.toml` holds
+  their licence lines.
+- `docs/quickstart.md` points to the starter container for trying the kit without installing
+  its dependencies.
 - `AGENTS.md` opens with a pointer to `docs/quickstart.md` for an agent setting up a desk, and
   a sentence telling operating a desk apart from contributing to the kit. Fixes #167.
 - `GOVERNANCE.md` gains a Hive section: Hive, a GitHub App, may label, comment, file issues
