@@ -4,7 +4,7 @@ Decision log for this orchestration system's own design. One entry per structura
 
 **Scope: hybrid, custom protocol layered on real surface constraints.** Rejected a pure custom taxonomy, which would drift from the actual capability differences it needs to route around, and rejected pure documentation-of-product-behavior, too narrow on its own since the goal is a coordination protocol rather than a product comparison. The taxonomy is grounded in searched, current material rather than training-data recall, since product surface behavior changes faster than a model's knowledge cutoff.
 
-**Deliverable shape: multi-file.** Matches the three-tier pattern already established in the skills in `skills/`. Chosen explicitly over single-file after a pro/con comparison; single-file was the safer default under the `document-standards` section "Three-Tier Threshold Framework", but multi-file was chosen deliberately for this system rather than by default.
+**Deliverable shape: multi-file.** Matches the multi-file pattern already established in the skills in `skills/` (`SKILL.md` plus `references/`). Chosen explicitly over single-file after a pro/con comparison; single-file was the safer default under the `document-standards` section "Three-Tier Threshold Framework", but multi-file was chosen deliberately for this system rather than by default.
 
 **Relay mechanism: human-readable header wrapping a JSON payload.** Neither pure JSON, illegible to a human relay without tooling, nor pure prose, not machine-parseable and reintroducing the ambiguity the schema exists to remove, satisfied both the human-relay and LLM-agent audiences at once.
 

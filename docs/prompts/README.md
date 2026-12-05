@@ -29,6 +29,12 @@ Daily pass over the task board; empty the Inbox, check priorities, carry Doing f
 
 Writing and quality standards for any standalone document; dials, Content Read, pre-flight checklist, full anti-slop reference. Not for chat replies (see working-preferences) or technical document-type presets (see technical-documents).
 
+## house-preferences
+
+[`skills/house-preferences/SKILL.md`](../../skills/house-preferences/SKILL.md)
+
+The maintainer's own opinions layered on working-preferences; role framing, message structure, reply cost, the reasons behind the brevity code and context cadence. Optional; link-skills.sh --base omits it. Not the base rules (working-preferences).
+
 ## jot
 
 [`skills/jot/SKILL.md`](../../skills/jot/SKILL.md)

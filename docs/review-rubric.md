@@ -24,7 +24,7 @@ Source: `CONTRIBUTING.md`, the paragraph beginning "What these gates do not cove
 
 ## 4. The verifier is a different party from the author
 
-A completion claim counts as fact only after someone other than the claimant has checked it. The author running their own checks is a self-audit. Confirm that the verification the pull request describes was done by another party, human or a separate tool such as the second-party markdown lint in CI.
+A completion claim counts as fact only after someone other than the claimant has checked it. The author running their own checks is a self-audit. Confirm that the verification the pull request describes was done by another party, human or a separate tool.
 
 Source: `docs/interaction-manual.md`, section 4, "Nobody self-certifies"; `CONTRIBUTING.md`, "Verify completion claims before repeating them"; `.github/pull_request_template.md`, the Verification section. `docs/concepts.md` indexes the same principle.
 

@@ -2,7 +2,7 @@
 
 ## How to use this
 
-Paste the fenced block below as the next message in the conversation you want to extract from, on whatever vendor's chat interface still holds that conversation in context. It runs entirely on the tokens of that conversation, not yours. If the model replies with a `continuation_marker` line instead of a `manifest` line, reply `continue` and keep doing that until you get a `manifest` with `"coverage": "full"`.
+Paste the fenced block below as the next message in the conversation you want to extract from, on whatever vendor's chat interface still holds that conversation in context. It runs entirely on the tokens of that conversation, not yours. If the model's last line is a `manifest` with `"coverage": "partial"` (a `continuation_marker` line comes just before it), reply `continue`, and keep doing that until you get a `manifest` with `"coverage": "full"`.
 
 If it still produces a fenced code block despite rule 7 below (some models default to this reflexively for anything JSON-shaped), tell it directly to repost without fencing, plain inline text, before you trust the length of what you got.
 

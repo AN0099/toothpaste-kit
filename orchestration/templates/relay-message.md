@@ -17,6 +17,9 @@ intent: request | response | handoff | broadcast
   "timestamp": "<ISO 8601>",
   "thread_id": "<thread_id>",
   "in_reply_to": "<event_id or null>",
+  "relayed_by": ["<agent_ref of each relay human, in order, with role>"],
+  "timeout_ms": "<only for type=request to an llm>",
+  "expected_response_by": "<only for type=request to a human>",
   "from": {
     "agent_id": "<...>",
     "kind": "llm",

@@ -107,7 +107,9 @@ Programmatic access, no chat UI.
 The human is a node in the graph, not only the mechanism that moves messages between other nodes.
 
 Human agents carry `kind: "human"` and a `role`, and no `surface`. The two roles should not be
-conflated.
+conflated. This `role` is a human's part in moving a message, and is unrelated to the authority
+roles of `roles.md` (operator, lead, aide, minion); one person can be the operator and a relay at
+once.
 
 **`role: "relay"`**: passive. Copies a message produced by one agent and pastes it into another
 agent's surface, without editing its content or inserting judgment. A relay human's failure mode is

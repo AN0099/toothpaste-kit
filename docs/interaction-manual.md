@@ -109,10 +109,9 @@ that has not will usually answer the last one.
 
 Interface cost is a real constraint and it is routinely designed out of view.
 
-This project discovered its own command vocabulary was the most physically expensive text its
-operator typed: seventeen commands at the time, all capitalised, meaning a held modifier key on the highest
-frequency input in the system. It had been designed for legibility to the machine, and its cost to
-the human had never been counted.
+A command vocabulary written in capitals is the most physically expensive text its operator types:
+a held modifier key on the highest frequency input in the system. A vocabulary designed only for
+legibility to the machine leaves that cost uncounted.
 
 The general rules, which apply to any interface you build or adopt:
 
@@ -121,8 +120,7 @@ The general rules, which apply to any interface you build or adopt:
 - **Modifier keys and pointer use cost more than keystrokes.** Optimising letters while leaving the
   mouse in the loop solves the smaller problem.
 - **Ask whose hands.** Ergonomic defaults assume a symmetric, uninjured operator. That assumption is
-  frequently wrong and is cheap to check. Guessing produced a wrong answer here that looked
-  completely correct until someone said which hand.
+  frequently wrong and is cheap to check.
 
 See `accessibility.md`, which treats this as a design axis rather than an accommodation.
 

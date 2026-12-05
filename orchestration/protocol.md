@@ -26,7 +26,7 @@ Exactly one agent holds the token, meaning it is expected to produce the next me
 
 An LLM agent that cannot itself format the header-plus-JSON block, for example a chat instance replying only in prose mid-conversation, delegates formatting to whichever human is acting as relay for that hop. The relay human's job in that case still excludes editing the LLM's actual content; only the wrapping is theirs to produce. A faculty consultation does not use this route; it uses the lighter format described under Which format applies.
 
-A `broadcast` intent is addressed to all agents in the thread, and each replies independently, referencing `in_reply_to`. Its event still carries the one `to` that `schemas/event-base.json` requires.
+A `broadcast` intent is addressed to all agents in the thread, and each replies independently, referencing `in_reply_to`. Its event still carries the one `to` that `schemas/event-base.json` requires, so a broadcast is sent as one event per recipient. A `handoff` travels in the JSON as a `request` whose `action` names the handoff. Neither intent has a field of its own in the schemas.
 
 ## Timing
 
@@ -36,7 +36,7 @@ Machine agents use `timeout_ms`. Human agents do not operate on millisecond time
 
 Every new chat window starts with no memory of the thread. Two consequences follow.
 
-First, any message addressed to a fresh `chat` or `cowork-interactive` agent should include enough of `templates/handoff-note.md`, inline or as a preceding paste, to bootstrap that agent without requiring it to ask. This is the same principle as the session handoff document in [`examples/workspace/.agents/lead-handoff.md`](../examples/workspace/.agents/lead-handoff.md); this protocol generalizes it to apply across agents, not only across sessions of one agent.
+First, any message addressed to a fresh `anthropic:chat` or `anthropic:cowork-interactive` agent (or any surface whose `capability` has no memory of the thread) should include enough of `templates/handoff-note.md`, inline or as a preceding paste, to bootstrap that agent without requiring it to ask. Its workspace-level counterpart is [`examples/workspace/.agents/lead-handoff.md`](../examples/workspace/.agents/lead-handoff.md), the standing document a newcomer reads to take over a workspace (roster, conventions, open items); the handoff note is per turn, and this protocol applies it across agents, not only across sessions of one agent.
 
 Second, `thread_id` is the unit of continuity, not any single agent's memory. Nothing in this protocol assumes an agent remembers a prior message unless that message, or a handoff note summarizing it, is present in its current context.
 
