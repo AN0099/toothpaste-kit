@@ -3,7 +3,14 @@
 Repo-level log. Records changes to what the kit contains. Design reasoning for an individual
 skill lives in that skill's own `CHANGELOG.md`.
 
-## Unreleased
+## 0.8.0 (2026-12-08)
+
+A MINOR release under `docs/releasing.md`. It adds four Claude Code hooks under
+`hooks/python/`, a gate for their selftests, so the gates go from eighteen to nineteen, a
+CodeQL workflow in place of default setup, a failure notice to the chat channel, and a
+starter task for a fresh desk. It also corrects documents found wrong by cold reads, closes
+gaps found by selftest audits, and supports running the kit from a harness other than Claude
+Code. No skill revision is BREAKING.
 
 ### Added
 
@@ -35,6 +42,14 @@ skill lives in that skill's own `CHANGELOG.md`.
   `CHAT_FAILURE_WEBHOOK` repository secret. With the secret unset, the job says so and passes.
   The repository's chat webhook no longer carries check results.
 
+- Three Claude Code hooks under `hooks/python/`, `cite-check`, `nudge-check` and
+  `time-check`, with a README, and a gate in `scripts/gates.sh` that runs each hook's
+  `--selftest`, so CI runs them. The gates go from eighteen to nineteen.
+- `.github/workflows/codeql.yml` runs CodeQL for Python and GitHub Actions on every pull
+  request, on pushes to main and weekly, in place of CodeQL default setup, which never ran on
+  a Dependabot pull request. Its jobs keep the `Analyze (<language>)` check names the default
+  branch ruleset requires.
+
 ### Changed
 
 - `AGENTS.md` opens with a pointer to `docs/quickstart.md` for an agent setting up a desk, and
@@ -62,7 +77,17 @@ skill lives in that skill's own `CHANGELOG.md`.
   challenge to the top item, and `session-log` ends a correction with a "So next time:" line.
   Each skill's `CHANGELOG.md` has the detail and the sources.
 - `scorecard.yml` pins `ossf/scorecard-action` v2.6.0 and `github/codeql-action/upload-sarif`
-  v4.39.4, each by the commit SHA of its tag, from Dependabot pull requests 160 and 159.
+  v4.39.5, each by the commit SHA of its tag, from Dependabot pull requests 160, 159 and 194.
+
+- `daily-dashboard`, `daily-review` and `weekly-review` cap their closing questions at three.
+  `working-preferences` narrows its "X, not Y" prohibition to the rhetorical form. Several
+  skills gain Scope Pointers naming the siblings that name them, or a "Not ..." clause in their
+  descriptions.
+- `CONTRIBUTING.md` says pull requests merge with a merge commit, never squash or rebase, so
+  main holds the commits CI checked with their sign-offs and trailers.
+- The pull request template's Checks instruction moves into a comment pointing at
+  `CONTRIBUTING.md`, and `scripts/check-pr-body` reports a `template` finding for template
+  text kept word for word in a body.
 
 ### Fixed
 
@@ -155,6 +180,33 @@ skill lives in that skill's own `CHANGELOG.md`.
   as `PLANT FAIL`, and `scripts/gates.sh` fails the attribution gate when its cases file is
   missing, reads a crashed mdlint selftest as a failure, and its gate 16 plant now fails for
   the reason it names. Each has a selftest row.
+
+### Known accessibility limitations
+
+- `docs/accessibility.md` is a working draft and a research position. The tooling in its sections 2
+  to 4 is not a deployed configuration.
+- The accessibility of produced artifacts beyond this repository's own Markdown, PDF/UA and the
+  document pipeline included, is not covered.
+- The blog's generated HTML and RSS feed have had no separate accessibility check.
+- This release makes no accessibility conformance or certification claim.
+
+### Skill revisions
+
+- `daily-dashboard` v3 to v5.
+- `daily-review` v5 to v6.
+- `document-standards` v7 to v9.
+- `house-preferences` v1 to v2.
+- `jot` v2 to v3.
+- `merge-proxy` v3 to v4.
+- `orient` v4 to v6.
+- `redaction-gate` v5 to v6.
+- `session-close` v9 to v10.
+- `session-log` v5 to v7.
+- `surface-regimes` v6 to v7.
+- `technical-documents` v5 to v6.
+- `touch` v2 to v4.
+- `weekly-review` v3 to v4.
+- `working-preferences` v8 to v10.
 
 ## 0.7.0 (2026-11-24)
 
