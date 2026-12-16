@@ -3,7 +3,7 @@
 Current status of toothpaste-kit. For what the project is and how to use it, start with
 `README.md`.
 
-Last updated 2026-11-27.
+Last updated 2026-12-04.
 
 ## Live
 
@@ -125,9 +125,9 @@ a pointer to the evidence, because a posture claim without per-criterion evidenc
 unverifiable clean result this project's own conventions reject. That document is now
 `docs/security-posture.md` section 8, "Criterion IDs", one row per criterion of each target.
 
-## Unreleased
+## In v0.8.0
 
-What `sync/staging-0.8.0` holds since 0.7.0, by pull request. `CHANGELOG.md` has the detail.
+What 0.8.0 added to 0.7.0, by pull request. `CHANGELOG.md` has the detail.
 
 - **Cutoff before the release pull request (pull request #149).** `docs/releasing.md` opens a
   release's pull request only after the go, defer, split or abandon decision.
@@ -148,6 +148,31 @@ What `sync/staging-0.8.0` holds since 0.7.0, by pull request. `CHANGELOG.md` has
   allowed prefixes.
 - **Skill interface changes (pull request #157).** `CONTRIBUTING.md` says how a change to a
   skill's interface is announced and how long the old form keeps working.
+- **Fork branches (pull requests #155 and #195).** `CONTRIBUTING.md` says to push your own
+  branch to your fork, and covers a direct clone in its pull request steps.
+- **Dependabot pull requests (pull requests #162, #163, #194 and #197).** The scorecard pins move
+  forward, `upload-sarif` to v4.39.5, the pr-body check skips Dependabot, and `codeql.yml` runs
+  CodeQL from a workflow in place of default setup, so Dependabot pull requests get their Analyze
+  checks.
+- **Spec and schema gates (pull requests #164 and #165).** `skills-spec.sh` and `schemas.sh`
+  close the gaps a review found, and the last `$id` lines go.
+- **Public-facing documents (pull requests #166, #189 and #196).** Hive is documented, and
+  stale, unclear or overclaiming lines found by cold reads are corrected.
+- **Quickstart and other harnesses (pull requests #178, #179, #180 and #190).** The quickstart
+  gains orient, an existing-clone path and a starter task for a fresh desk, and the kit
+  documents running from a harness other than Claude Code.
+- **Skill consistency (pull request #181).** Closing questions are capped at three, and Scope
+  Pointers and descriptions name their siblings.
+- **Script fixes (pull requests #182, #183 and #191).** `reorient`, `blog.py`,
+  `check-branch-name` and eight other edge cases are fixed, each with a selftest case.
+- **Records (pull requests #184 and #185).** The scorecard exception and the tags refusal are
+  recorded, security-posture rows corrected, and merge commits stated as the merge method.
+- **Hooks (pull requests #186 and #193).** Four Claude Code hooks under `hooks/python/`,
+  `cite-check`, `nudge-check`, `time-check` and `cred-fetch-gate`, with a gate for their
+  selftests. The gates are nineteen.
+- **PR bodies and failure notices (pull requests #187 and #192).** `check-pr-body` reports
+  template text kept in a body, and gate failures on `main` and the weekly run post to the chat
+  channel.
 
 ## In v0.7.0
 
