@@ -22,6 +22,13 @@ skill lives in that skill's own `CHANGELOG.md`.
 - `docs/releasing.md`: at the cutoff the staged release moves into a checked
   patch file, so the working checkout stays free, and the next release's
   shared branch `sync/staging-X.Y.0` opens the same day.
+- Gate 8 in `scripts/gates.sh` runs `scripts/check-workspace-stubs.py --selftest` before the
+  check itself, so the script's argument handling is tested by the gates; until now nothing
+  ran that selftest.
+- `scripts/mdlint.py --selftest` checks `run()` and the command line on a scratch tree, with a
+  path named and with none: exit 1 on findings and 0 when clean, every finding counted, only
+  `.md` files read, a named `.txt` file included, and the current directory checked when no
+  path is given. Gate 7 reads that exit code as its verdict.
 
 ## 0.8.0 (2026-12-08)
 

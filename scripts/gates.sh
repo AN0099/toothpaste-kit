@@ -27,7 +27,7 @@
 # reflow script's own selftest, markdown structure via scripts/mdlint.py,
 # which states its own nineteen-rule coverage in its header, and the example
 # workspace's stubs against docs/standing-documents.md via
-# scripts/check-workspace-stubs.py, which states its own coverage too, and
+# scripts/check-workspace-stubs.py and its --selftest, which states its own coverage too, and
 # the remote classifier's own selftest in scripts/remote-level.sh, and
 # scripts/reorient's selftest, which runs it on examples/workspace as a second
 # tree and against planted positives, and scripts/link-skills.sh's selftest,
@@ -263,7 +263,7 @@ gate_markdown() {
 # ---------------------------------------------------------------- 8
 gate_stubs() {
   gate_start "example workspace matches standing-documents.md"
-  if python3 scripts/check-workspace-stubs.py; then
+  if python3 scripts/check-workspace-stubs.py --selftest && python3 scripts/check-workspace-stubs.py; then
     gate_ok "example workspace matches standing-documents.md"
   else
     gate_bad "example workspace matches standing-documents.md"

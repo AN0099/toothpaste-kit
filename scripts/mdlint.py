@@ -567,6 +567,47 @@ def selftest():
                   f'(saw: {sorted(hits) or "nothing"})')
             ok = False
 
+    # run() is the gate's verdict and the command line is how gates.sh reaches
+    # it: exit 1 on a finding, 0 on a clean tree, .md files only, and with no
+    # argument the current directory. Shown on a scratch tree.
+    import contextlib, io, subprocess, tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        with open(os.path.join(tmp, 'good.md'), 'w') as fh:
+            fh.write("# T\n\nText.\n")
+        with open(os.path.join(tmp, 'notes.txt'), 'w') as fh:
+            fh.write("no heading\t\n")
+        me = os.path.abspath(__file__)
+
+        def cli(*paths):
+            return subprocess.run([sys.executable, '-I', me, *paths],
+                                  cwd=tmp, capture_output=True, text=True)
+
+        with contextlib.redirect_stdout(io.StringIO()) as clean_out:
+            clean_rc = run([tmp])
+        cli_clean = cli(tmp)
+        cli_txt = cli(os.path.join(tmp, 'notes.txt'))
+        with open(os.path.join(tmp, 'bad.md'), 'w') as fh:
+            fh.write("# T\n\nhas\ttab\n\nand\tanother\n")
+        with contextlib.redirect_stdout(io.StringIO()) as bad_out:
+            bad_rc = run([tmp])
+        cli_bad = cli(tmp)
+        cli_cwd = cli()
+    if (clean_rc == 0 and 'mdlint: 1 file(s), 0 finding(s)' in clean_out.getvalue()
+            and bad_rc == 1 and 'bad.md:3: MD010 hard tab' in bad_out.getvalue()
+            and 'mdlint: 2 file(s), 2 finding(s)' in bad_out.getvalue()
+            and cli_clean.returncode == 0
+            and cli_txt.returncode == 0 and 'mdlint: 0 file(s), 0 finding(s)' in cli_txt.stdout
+            and cli_bad.returncode == 1 and 'mdlint: 2 file(s), 2 finding(s)' in cli_bad.stdout
+            and cli_cwd.returncode == 1 and 'mdlint: 2 file(s), 2 finding(s)' in cli_cwd.stdout):
+        print('PLANT ok    run and the command line exit 1 on findings and 0 when clean, '
+              'read .md files only, a named .txt included, and with no argument check the '
+              'current directory')
+    else:
+        print(f'PLANT FAIL  run returned {clean_rc} clean and {bad_rc} with findings; the '
+              f'command line {cli_clean.returncode} clean, {cli_txt.returncode} on a .txt, '
+              f'{cli_bad.returncode} with findings, {cli_cwd.returncode} with no argument')
+        ok = False
+
     # gather() prunes .git and node_modules and skips the reflow fixtures by
     # name. Shown on a scratch tree, with a kept file beside each dropped one.
     import tempfile
