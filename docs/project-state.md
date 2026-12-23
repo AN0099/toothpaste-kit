@@ -3,7 +3,7 @@
 Current status of toothpaste-kit. For what the project is and how to use it, start with
 `README.md`.
 
-Last updated 2026-12-04.
+Last updated 2026-12-22.
 
 ## Live
 
@@ -124,6 +124,19 @@ The plan, once the target tier is fixed, belongs in its own document with one ro
 a pointer to the evidence, because a posture claim without per-criterion evidence is the same
 unverifiable clean result this project's own conventions reject. That document is now
 `docs/security-posture.md` section 8, "Criterion IDs", one row per criterion of each target.
+
+## In v0.9.0
+
+What 0.9.0 added to 0.8.0, by pull request. `CHANGELOG.md` has the detail.
+
+- **Release patch and next branch (pull request #198).** At the cutoff the staged release
+  moves into a checked patch file, so the working checkout stays free, and the next release's
+  shared branch opens the same day.
+- **Rendered tables and the quickstart (pull request #199).** The two case tables under
+  `tests/` render as tables on GitHub and gain a README, the stage reads alpha, and the
+  quickstart points to the starter container.
+- **Selftest coverage (pull request #208).** Gate 8 runs the workspace stub check's selftest,
+  and the Markdown linter's selftest checks its command line.
 
 ## In v0.8.0
 

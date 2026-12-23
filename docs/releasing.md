@@ -330,7 +330,10 @@ decision is go.
   `working-preferences` v8 is BREAKING, which a MINOR bump may carry while
   MAJOR is 0. The 0.7.0 version DOI is `10.5281/zenodo.24513882`.
 - **0.8.0, cut 2026-12-08.** MINOR, because it adds hooks, a gate and a
-  workflow, and no skill revision is BREAKING.
+  workflow, and no skill revision is BREAKING. The 0.8.0 version DOI is
+  `10.5281/zenodo.24993651`.
+- **0.9.0, cut 2026-12-22.** MINOR, because it adds a document and changes
+  gates and documents, and no skill revision moved.
 
 <!--
 SPDX-FileCopyrightText: 2026 Aidan Naveja

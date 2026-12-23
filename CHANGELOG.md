@@ -3,7 +3,12 @@
 Repo-level log. Records changes to what the kit contains. Design reasoning for an individual
 skill lives in that skill's own `CHANGELOG.md`.
 
-## Unreleased
+## 0.9.0 (2026-12-22)
+
+A MINOR release under `docs/releasing.md`. It gives the stage as alpha, makes the two case
+tables under `tests/` render as tables, points the quickstart to the starter container, moves a
+staged release into a checked patch file at the cutoff, and has the gates run the selftests of
+the workspace stub check and the Markdown linter. No skill revision moved.
 
 ### Added
 
@@ -29,6 +34,20 @@ skill lives in that skill's own `CHANGELOG.md`.
   path named and with none: exit 1 on findings and 0 when clean, every finding counted, only
   `.md` files read, a named `.txt` file included, and the current directory checked when no
   path is given. Gate 7 reads that exit code as its verdict.
+
+### Known limitations
+
+- The selftest of `scripts/check-workspace-stubs.py` has one failing fixture, which trips two
+  of its checks at once, so either check could be deleted without the selftest noticing, and a
+  third check has no failing case.
+- The gates selftest reaches most gates only through copies of them or through the tools they
+  run, so a gate changed to always pass is not caught.
+- The selftest of `scripts/check-workspace-stubs.py` does not notice a change that lowers its
+  count of failures.
+
+### Skill revisions
+
+- None.
 
 ## 0.8.0 (2026-12-08)
 
