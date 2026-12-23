@@ -1,9 +1,10 @@
 version = 1
 
-# Files that cannot carry a comment header, and the reflow-md fixtures,
+# Files that cannot carry a comment header (JSON, and the TSV case tables,
+# which GitHub renders as tables), and the reflow-md fixtures,
 # whose exact bytes are the test.
 [[annotations]]
-path = ["**/*.json", "**/*.jsonl", "**/.gitkeep", "scripts/reflow-md.test.md", "scripts/reflow-md.expected.md"]
+path = ["**/*.json", "**/*.jsonl", "**/.gitkeep", "scripts/reflow-md.test.md", "scripts/reflow-md.expected.md", "tests/*.tsv"]
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Aidan Naveja"
 SPDX-License-Identifier = "Apache-2.0"

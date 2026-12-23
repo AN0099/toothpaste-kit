@@ -3,6 +3,33 @@
 Repo-level log. Records changes to what the kit contains. Design reasoning for an individual
 skill lives in that skill's own `CHANGELOG.md`.
 
+## Unreleased
+
+### Added
+
+- `tests/README.md` describes the two case tables and their columns.
+
+### Changed
+
+- `README.md` gives the stage as alpha, from pre-alpha; `docs/releasing.md` follows, so the
+  experimental-skill exemption and the schema rule keep their meaning.
+- `tests/attribution-cases.tsv` and `tests/branch-guard-cases.tsv` open with a header row and
+  carry no comment lines, a double quote in a field written quoted, so GitHub renders both as
+  tables; `scripts/check-hooks.py` reads them as tab-separated values, and `REUSE.toml` holds
+  their licence lines.
+- `docs/quickstart.md` points to the starter container for trying the kit without installing
+  its dependencies.
+- `docs/releasing.md`: at the cutoff the staged release moves into a checked
+  patch file, so the working checkout stays free, and the next release's
+  shared branch `sync/staging-X.Y.0` opens the same day.
+- Gate 8 in `scripts/gates.sh` runs `scripts/check-workspace-stubs.py --selftest` before the
+  check itself, so the script's argument handling is tested by the gates; until now nothing
+  ran that selftest.
+- `scripts/mdlint.py --selftest` checks `run()` and the command line on a scratch tree, with a
+  path named and with none: exit 1 on findings and 0 when clean, every finding counted, only
+  `.md` files read, a named `.txt` file included, and the current directory checked when no
+  path is given. Gate 7 reads that exit code as its verdict.
+
 ## 0.8.0 (2026-12-08)
 
 A MINOR release under `docs/releasing.md`. It adds four Claude Code hooks under

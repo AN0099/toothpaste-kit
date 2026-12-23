@@ -27,7 +27,7 @@
 # reflow script's own selftest, markdown structure via scripts/mdlint.py,
 # which states its own nineteen-rule coverage in its header, and the example
 # workspace's stubs against docs/standing-documents.md via
-# scripts/check-workspace-stubs.py, which states its own coverage too, and
+# scripts/check-workspace-stubs.py and its --selftest, which states its own coverage too, and
 # the remote classifier's own selftest in scripts/remote-level.sh, and
 # scripts/reorient's selftest, which runs it on examples/workspace as a second
 # tree and against planted positives, and scripts/link-skills.sh's selftest,
@@ -263,7 +263,7 @@ gate_markdown() {
 # ---------------------------------------------------------------- 8
 gate_stubs() {
   gate_start "example workspace matches standing-documents.md"
-  if python3 scripts/check-workspace-stubs.py; then
+  if python3 scripts/check-workspace-stubs.py --selftest && python3 scripts/check-workspace-stubs.py; then
     gate_ok "example workspace matches standing-documents.md"
   else
     gate_bad "example workspace matches standing-documents.md"
@@ -350,12 +350,12 @@ gate_attribution() {
   # pass alone: n has to reach every case the file holds, plus those three.
   cases=tests/attribution-cases.tsv
   [ -r "$cases" ] || { gate_bad "commit attribution hook: $cases is not readable"; rm -f "${msg:?}"; return; }
-  want_n=$(( $(grep -cv '^\(#.*\)\{0,1\}$' "$cases") + 3 ))
   tab=$(printf '\t')
+  want_n=$(( $(grep -cv -e '^#' -e '^$' -e "^expect$tab" "$cases") + 3 ))
   n=0
   bad=0
   while IFS= read -r line || [ -n "$line" ]; do
-    case "$line" in ''|'#'*) continue ;; esac
+    case "$line" in ''|'#'*|"expect$tab"*) continue ;; esac
     want=${line%%"$tab"*}
     trailer=${line#*"$tab"}
     # %b splits a case of several trailers joined by \n into lines.

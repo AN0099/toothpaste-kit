@@ -24,7 +24,7 @@ here reference each other by name and are loaded as a set, so a reader needs to
 know which set they have, not a list of independent numbers.
 
 **Pre-1.0 means the interfaces still move.** While MAJOR is 0, a MINOR bump may
-break something, which is what 0.x is for. `README.md` says pre-alpha and that
+break something, which is what 0.x is for. `README.md` says alpha and that
 stays true until the schema stops changing.
 
 ## Skill revisions
@@ -93,11 +93,11 @@ Before a breaking change to anything a published release shipped:
 - **A safety or data-loss fix may skip the window**, with the reason recorded
   in both changelogs. Anything never released needs no window.
 
-**An experimental skill is exempt from the window while the kit is pre-alpha.**
+**An experimental skill is exempt from the window while the kit is alpha.**
 It says so in the first line of its `SKILL.md` body, and the entry that
 introduces it or marks it says so in its `CHANGELOG.md`. Removing the mark is a
 change to the skill and gets its own revision. The exemption ends when
-`README.md` stops saying pre-alpha.
+`README.md` stops saying alpha.
 
 ## What a release is
 
@@ -126,6 +126,19 @@ falls on every second Tuesday from that date.
   a PATCH correcting it can be cut from `main` as it stands. Work for the next
   release waits on its own branch. Merged earlier, it would ride along in any
   patch, or the patch would have to start from the tag instead.
+- **At the cutoff, the release moves into a patch file.** Once the release
+  edits are staged and have passed the gates and the redaction pass, save them
+  with `git diff --cached --binary > release-X.Y.Z.patch`. Apply the patch in
+  a scratch worktree at the same base, check that `git write-tree` there gives
+  the same tree as the staged index, and record the patch's sha256. The
+  working checkout is then free for the next release's work. On review day the
+  patch goes back onto `release/X.Y.Z` with `git apply --index`, before the
+  release commit.
+- **The next release's shared branch opens at the cutoff.**
+  `sync/staging-X.Y.0` is cut from `main` and pushed the same day. Each change
+  for the next release goes on its own small branch and merges into the shared
+  branch by pull request. When the watch ends, `main` is merged into the shared
+  branch, and one pull request takes it to `main`.
 
 **A release is not owed because the date arrived.** Each published release mints
 a permanent Zenodo version DOI, so a review that finds nothing coherent to
@@ -135,7 +148,7 @@ or safety correction, or wrong citation, licence or DOI metadata. It is a
 patch on the newest line only: a tag must be greater than every other tag
 (`.github/workflows/tags.yml`), so once `v0.5.0` exists a `v0.4.1` is refused.
 
-Two weeks suits a pre-alpha project with one maintainer, where momentum
+Two weeks suits an alpha project with one maintainer, where momentum
 matters more than ceremony. The cadence is itself reviewed as the project
 matures; a four-week cycle is the expected next step once there are more
 contributors to coordinate.

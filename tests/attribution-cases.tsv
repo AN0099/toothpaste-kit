@@ -1,11 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Aidan Naveja
-#
-# SPDX-License-Identifier: Apache-2.0
-#
-# Cases for .githooks/commit-msg, read by gate 14 in scripts/gates.sh.
-# Each line: block or allow, a tab, then one line of a commit message. The gate
-# wraps it in a subject and body, adds a sign-off for a test author, and runs
-# the hook on the result. A line of \n-joined trailers is split into lines.
+expect	trailer
 block	Co-Authored-By: Claude <ai@example.com>
 block	co-authored-by: Claude Opus <ai@example.com>
 block	Co-Authored-By: Anthropic Agent <ai@example.com>

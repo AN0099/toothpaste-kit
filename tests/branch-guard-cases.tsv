@@ -1,10 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Aidan Naveja
-#
-# SPDX-License-Identifier: Apache-2.0
-#
-# Cases for hooks/hookify.branch-name-guard.local.md, read by scripts/check-hooks.py.
-# Each line: block or allow, a tab, then a shell command as an agent would send it.
-# The first case is the command behind the near miss the guard describes.
+expect	command
 block	git push -u origin HEAD
 block	git push origin HEAD
 block	git push
@@ -56,13 +50,13 @@ allow	git --no-pager log --oneline
 block	git -P push origin HEAD
 block	git -p push origin HEAD
 block	git --git-dir /x push origin HEAD
-block	git -C "my dir" push origin HEAD
+block	"git -C ""my dir"" push origin HEAD"
 allow	git -P push origin HEAD:refs/heads/feat/x
 allow	git -p push origin HEAD:refs/heads/feat/x
 allow	git --git-dir /x push origin HEAD:refs/heads/feat/x
-allow	git -C "my dir" push origin HEAD:refs/heads/feat/x
+allow	"git -C ""my dir"" push origin HEAD:refs/heads/feat/x"
 allow	git -P log --oneline
 allow	git --git-dir /x log --oneline
-allow	git -C "my dir" status
+allow	"git -C ""my dir"" status"
 block	git -C 'my dir' push origin HEAD
 allow	git -C 'my dir' push origin HEAD:refs/heads/feat/x

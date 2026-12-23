@@ -27,6 +27,7 @@ on any finding, 2 if hooks/ is missing or on a usage error. --selftest plants on
 fault per check in a scratch copy of hooks/ and exits 1 if any is not found.
 """
 
+import csv
 import contextlib
 import glob
 import io
@@ -75,11 +76,14 @@ GUARD_CASES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..",
 
 def guard_cases(path=GUARD_CASES):
     cases = []
-    for n, line in enumerate(open(path, encoding="utf-8").read().splitlines(), 1):
-        if not line.strip() or line.startswith("#"):
+    # A tab-separated table GitHub can render: a header row, then one case per
+    # row, a command holding a double quote written quoted with the quote doubled.
+    rows = csv.reader(open(path, encoding="utf-8", newline=""), delimiter="\t")
+    for n, row in enumerate(rows, 1):
+        if not row or (n == 1 and row == ["expect", "command"]) or row[0].startswith("#"):
             continue
-        want, _, cmd = line.partition("\t")
-        if want not in ("block", "allow") or not cmd:
+        want, cmd = row[0], "\t".join(row[1:])
+        if want not in ("block", "allow") or not cmd or len(row) != 2:
             sys.exit(f"::error file={path}::line {n} is not 'block|allow<TAB>command'")
         cases.append(("command", cmd, want == "block"))
     if not cases:
