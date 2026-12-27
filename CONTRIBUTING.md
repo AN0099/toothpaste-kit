@@ -24,7 +24,7 @@ grep -rnE '\b(P[0-9]+-[0-9]+|OPEN_[0-9]+)\b' .
 
 That check must return nothing. The two formats cannot collide, so a single grep catches drift.
 
-**Raise findings instead of quietly resolving them.** If something looks wrong or inconsistent, say so in the issue or the pull request. A unilateral fix hides the disagreement that prompted it.
+**Finish your own change, and raise findings about the rest.** A gap the change itself leaves, such as a new file that nothing links to, is fixed in the same pull request and not listed as a finding. If something outside the change looks wrong or inconsistent, say so in the issue or the pull request instead of quietly resolving it. A unilateral fix hides the disagreement that prompted it.
 
 More rules, all mechanical and all enforced by the checks below:
 
