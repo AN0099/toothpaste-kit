@@ -17,6 +17,8 @@ skill lives in that skill's own `CHANGELOG.md`.
   since 0.7.0.
 - `CONTRIBUTING.md` and the pull request template separate a gap the change itself leaves,
   which is fixed in the same pull request, from a finding about something outside it.
+- `docs/releasing.md` says that after the watch the shared branch is deleted and each change
+  goes on a small branch cut from `main`.
 
 ### Removed
 
