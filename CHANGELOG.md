@@ -5,6 +5,11 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 ## Unreleased
 
+### Added
+
+- `docs/primer.md`, a start-here page for a developer new to AI agents: what the kit is for and
+  the ideas it rests on, before the quickstart.
+
 ### Changed
 
 - `.github/workflows/nightly.yml` is now `weekly.yml`, named for the schedule it has run on
