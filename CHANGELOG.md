@@ -9,6 +9,7 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 - `docs/primer.md`, a start-here page for a developer new to AI agents: what the kit is for and
   the ideas it rests on, before the quickstart.
+- `README.md` links the primer: in "What this kit is", the first-time line and the documents table.
 
 ### Changed
 
