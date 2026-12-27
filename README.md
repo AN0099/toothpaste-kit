@@ -36,6 +36,8 @@ This is documentation for both the user and the agent. It holds an information c
 
 It is currently designed around a local Claude Code instance as the lead orchestrator. Most of it is Agent Skills compatible, plain shell and Python scripts, and Markdown, so it stays portable across vendors. A modular, vendor-agnostic framework is on the roadmap.
 
+New to AI agents? Start with the [primer](docs/primer.md): what the kit is for and the ideas it rests on, in about fifteen minutes, before any setup.
+
 ## What is here
 
 ### `skills/`
@@ -163,7 +165,7 @@ The protocol for passing work between agents on different surfaces.
 
 ## Installing the skills
 
-First time: follow the [quickstart](docs/quickstart.md). It is one path, six steps, ending with a session log on disk.
+First time: read the [primer](docs/primer.md) if AI agents are new to you, then follow the [quickstart](docs/quickstart.md). It is one path, six steps, ending with a session log on disk.
 
 Otherwise, [the installing guide](docs/installing.md) covers workspace-level and user-level installs, symlink or copy, the `hookify` plugin the hooks need, updating and removing.
 
@@ -202,6 +204,7 @@ The lowest-friction first contribution is a surface descriptor in `orchestration
 
 | Document | What it answers |
 |---|---|
+| [Primer](docs/primer.md) | What the kit is for and the ideas it rests on, for a reader new to AI agents |
 | [Quickstart](docs/quickstart.md) | The shortest path from nothing to a working loop |
 | [Installing](docs/installing.md) | Where each part goes, the alternatives, updating and removing, and what comes next |
 | [Governance](GOVERNANCE.md) | Who decides, how a change lands, and what is never delegated |
