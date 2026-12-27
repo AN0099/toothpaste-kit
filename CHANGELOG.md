@@ -15,6 +15,8 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 - `.github/workflows/nightly.yml` is now `weekly.yml`, named for the schedule it has run on
   since 0.7.0.
+- `CONTRIBUTING.md` and the pull request template separate a gap the change itself leaves,
+  which is fixed in the same pull request, from a finding about something outside it.
 
 ### Removed
 

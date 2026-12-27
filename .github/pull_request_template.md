@@ -30,7 +30,7 @@ confirmed it yourself. An agent auditing its own work does not count. -->
 
 ## Findings
 
-<!-- Anything that looked wrong or inconsistent and that you did not fix here. Raise it instead of resolving it quietly. -->
+<!-- Anything outside this change that looked wrong or inconsistent. Raise it instead of resolving it quietly. A gap this change itself leaves is fixed here, not listed. -->
 
 ## Drafted with an agent?
 
