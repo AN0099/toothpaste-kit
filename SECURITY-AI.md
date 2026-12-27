@@ -13,8 +13,9 @@ for every change".
   2.5, and `GOVERNANCE.md`, "What is not delegated".
 - Run the checks the way CI runs them, with `./scripts/gates.sh --selftest`. Source:
   `CONTRIBUTING.md`, "Run the checks the way CI runs them".
-- Raise a finding in the issue or pull request when something looks wrong or inconsistent. Source:
-  `CONTRIBUTING.md`, "Raise findings instead of quietly resolving them".
+- Fix a gap your own change leaves in the same pull request, and raise a finding in the issue or
+  pull request when something outside it looks wrong or inconsistent. Source: `CONTRIBUTING.md`,
+  "Finish your own change, and raise findings about the rest".
 
 ## An agent may not
 
@@ -33,8 +34,8 @@ for every change".
 - Stage operational or business material, or anything that names a client, an internal process,
   or a person's private details. If the side of that line is unclear, ask before staging. Source:
   `CONTRIBUTING.md`, "What does not belong here".
-- Quietly resolve a disagreement with a unilateral fix. Source: `CONTRIBUTING.md`, "Raise findings
-  instead of quietly resolving them".
+- Quietly resolve a disagreement with a unilateral fix. Source: `CONTRIBUTING.md`, "Finish your
+  own change, and raise findings about the rest".
 
 ## Dependencies an agent may add
 
