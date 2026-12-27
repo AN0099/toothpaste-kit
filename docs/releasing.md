@@ -139,6 +139,11 @@ falls on every second Tuesday from that date.
   for the next release goes on its own small branch and merges into the shared
   branch by pull request. When the watch ends, `main` is merged into the shared
   branch, and one pull request takes it to `main`.
+- **After the watch, work comes off `main`.** Once that pull request merges,
+  the shared branch has no further use and is deleted, so a contributor who
+  looks for the newest `sync/staging-*` branch finds none and bases work on
+  `main`, as `CONTRIBUTING.md` says. Each change until the next cutoff goes on
+  its own small branch cut from `main` and merges into `main` by pull request.
 
 **A release is not owed because the date arrived.** Each published release mints
 a permanent Zenodo version DOI, so a review that finds nothing coherent to
