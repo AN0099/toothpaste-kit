@@ -12,7 +12,6 @@ What quality this project measures, where each measure lives, and how to read it
 | Corrections in place | `docs/security-posture.md` and `CHANGELOG.md` | What the project stated wrongly and how it was fixed |
 | PR acceptance | `docs/metrics.md` | Merged against closed unmerged, and recorded reviews |
 | Review rubric | `docs/review-rubric.md` | What a reviewer checked on a change |
-| CI matrix | `.github/workflows/gates.yml` | Whether the selftest passes on Linux and macOS |
 
 ## How to read each one
 
@@ -27,8 +26,6 @@ What quality this project measures, where each measure lives, and how to read it
 **PR acceptance.** Read `docs/metrics.md`: the figures carry their date and the command that produced them. Read the acceptance rate with the review count.
 
 **Review rubric.** `docs/review-rubric.md` is a checklist and produces no figure. A review is read for which of its six items were recorded as checked.
-
-**CI matrix.** The `gates` workflow reports one result per operating system: `gates` for Linux and `gates (macos-latest)` for macOS. A pass on both means the selftest ran clean on each. A failure on macOS alone is a portability finding about the scripts.
 
 ## What these measures leave out
 

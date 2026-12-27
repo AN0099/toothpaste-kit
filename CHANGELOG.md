@@ -3,6 +3,19 @@
 Repo-level log. Records changes to what the kit contains. Design reasoning for an individual
 skill lives in that skill's own `CHANGELOG.md`.
 
+## Unreleased
+
+### Changed
+
+- `.github/workflows/nightly.yml` is now `weekly.yml`, named for the schedule it has run on
+  since 0.7.0.
+
+### Removed
+
+- macOS from the CI matrices in `gates.yml` and `weekly.yml`: its jobs were cancelled for want
+  of a runner more often than they ran. `docs/quality.md` drops its CI matrix row and paragraph,
+  and `docs/acmm.md` its `acmm:ci-matrix` entry.
+
 ## 0.9.0 (2026-12-22)
 
 A MINOR release under `docs/releasing.md`. It gives the stage as alpha, makes the two case
