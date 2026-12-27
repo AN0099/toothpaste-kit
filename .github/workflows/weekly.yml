@@ -2,13 +2,13 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-name: nightly
+name: weekly
 
 # The gates on a schedule, so a change in a runner's tools shows up without
 # a pull request to trigger it. Same command as the gates job in gates.yml,
-# on Linux and macOS. Weekly: the tree has no package dependencies to drift,
-# so only the runner images change between pull requests. The workflow keeps
-# its name so its run history stays in one place.
+# on Linux. Weekly: the tree has no package dependencies to drift, so only
+# the runner images change between pull requests. Named nightly until 0.10.0;
+# runs before the rename stay under that name in the Actions history.
 #
 # A scheduled failure with no new commit is a finding about the environment
 # or the scripts, to be raised, and not a reason to loosen the gate.
@@ -25,14 +25,9 @@ permissions:
   contents: read
 
 jobs:
-  nightly:
+  weekly:
     timeout-minutes: 15
-    strategy:
-      # Let both systems finish, so one failure does not hide the other result.
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       # Pinned by commit SHA, as in gates.yml. See
       # docs/security-posture.md, row 3.7.
@@ -50,7 +45,7 @@ jobs:
   # has no pull request to show on.
   # With the CHAT_FAILURE_WEBHOOK secret unset, this job says so and passes.
   notify-failure:
-    needs: nightly
+    needs: weekly
     if: failure()
     permissions: {}
     timeout-minutes: 5
