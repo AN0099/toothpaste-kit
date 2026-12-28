@@ -28,7 +28,7 @@ report**, never a new round.
 | 2. Orient | lead | Sort each item: verified, reported, blocked on a person, or a finding nobody was asked for |
 | 3. Plan | lead | One row per seat: the task as done-looks-like, the files it owns (no file has two owners in one round), the material shipped with it, a timebox and what an empty result means, a verifier who is not the author |
 | 4. Decide | operator | Approves, amends or declines the plan, the merges and the decisions. Nothing is dispatched and nothing merges until the operator answers; silence is not an answer |
-| 5. Dispatch | lead | One note per seat carrying only that seat's row and material; every seat's replies are fetched again just before the dispatch, since one landing after the plan changes a row; the round's row in the register gets its dispatch time |
+| 5. Dispatch | lead | One note per seat carrying only that seat's row and material; every seat's replies are fetched again just before the dispatch, since one landing after the plan changes a row; the first dispatch's time is kept for the round's register row, written at close |
 | 6. Work | seats | The three moves below, then report |
 
 **The steps repeat inside a round.** Each report is collected and its findings reproduced, the operator
@@ -99,12 +99,13 @@ Two clauses belong to the rule:
 ## Closing a round
 
 A round closes when every seat has reported or its **timebox** (the time a dispatch allows) has
-passed, **and no finding blocks it**: no major is open, and no minor is unfixed or unaccepted.
-**By default a round closes at the first report with no finding above nit.** That report's nits go
-to a follow-up file the next plan lists, and no further report is dispatched; the operator may
-overturn the close. Where a dispatch sets its own close condition, that condition adds to this one
-for a seat that reports. The
-lead writes the round's row in the **register**: one table row per round, with its number, dispatch
+passed, **and no finding blocks it**: no major is open, and every minor is fixed or accepted.
+**By default a round closes as soon as both hold**, at a report or when the last timebox passes, so
+no report is dispatched only to re-check nits or accepted minors. The last report's nits go to a
+follow-up file the next plan lists; the operator may overturn the close. A close condition a
+dispatch sets adds to these: while it is unmet the round stays open, and the next dispatch carries
+what it needs alongside any major's re-check.
+The lead writes the round's row in the **register**: one table row per round, with its number, dispatch
 time, seats, task, state and result. **An unanswered seat is recorded as unanswered, not waited on**;
 its row carries into the next plan.
 

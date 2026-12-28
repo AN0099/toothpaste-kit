@@ -13,6 +13,11 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 ### Changed
 
+- `orchestration/rounds.md` closes a round by default as soon as every seat has reported or timed
+  out, no major is open and every minor is fixed or accepted, so an accepted minor no longer holds a
+  round open and a seat still inside its timebox is not cut off. A dispatch's own close condition
+  keeps the round open while unmet, and the next dispatch carries it beside any major's re-check.
+  The first dispatch's time is kept for the register row written at close.
 - `.github/workflows/nightly.yml` is now `weekly.yml`, named for the schedule it has run on
   since 0.7.0.
 - `CONTRIBUTING.md` and the pull request template separate a gap the change itself leaves,
