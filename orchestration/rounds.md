@@ -52,7 +52,8 @@ Each seat runs three moves, in this order:
 3. **Surface a block the moment it happens.** One stall note saying what is blocked and on whom,
    then other work. A block that exists only on one screen is invisible to everyone else.
 
-**After its report, a seat sends nothing until the next note arrives, except a stall.** The lead
+**After its report, a seat sends nothing until the next note arrives, except a stall or a
+compaction note.** The lead
 merges in that window, and a push landing there moves a branch tip under an approved merge plan,
 which stops the merge and costs a second approval.
 
@@ -119,9 +120,12 @@ Each seat writes one capture to its [capture file](../docs/glossary.md#c) at eac
 using the [`session-log`](../skills/session-log/SKILL.md) questions, not one with every report. A person
 invokes `session-log`; in an unattended loop, where no person is there to, an agent answers the
 `session-log` questions itself.
-A seat logs before it compacts. A compaction inside an open round is recorded in that round's row in
-the register. After a compaction, a seat orients from the round's note, its last capture and its
-branch's log, never from the summary alone.
+A seat logs before it compacts. A compaction inside an open round is recorded in a commit on the
+seat's branch, pushed as soon as the seat resumes, so it reaches the lead even when no further
+report does. The round's register row copies it at close; a compaction note landing after the close
+is a carried item in the first plan written after it lands, and a plan already delivered is not
+revised. After a compaction, a seat orients from the round's note, its last capture and its branch's
+log, never from the summary alone.
 
 The lead's context grows faster than a seat's, since it reads every report. For example, an
 installation might set the lead to capture at a round close at least every three rounds, or once its
