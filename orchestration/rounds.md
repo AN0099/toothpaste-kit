@@ -26,10 +26,10 @@ report**, never a new round.
 |---|---|---|
 | 1. Collect | lead | Read every reply from the seats' branches, never from memory of what was assigned |
 | 2. Orient | lead | Sort each item: verified, reported, blocked on a person, or a finding nobody was asked for |
-| 3. Plan | lead | One row per seat: the task as done-looks-like, the files it owns, the material shipped with it, a timebox, a verifier who is not the author |
+| 3. Plan | lead | One row per seat: the task as done-looks-like, the files it owns (no file has two owners in one round), the material shipped with it, a timebox and what an empty result means, a verifier who is not the author |
 | 4. Decide | operator | Approves, amends or declines the plan, the merges and the decisions. Nothing is dispatched and nothing merges until the operator answers; silence is not an answer |
-| 5. Dispatch | lead | One note per seat carrying only that seat's row and material; the round's row in the register gets its dispatch time |
-| 6. Work | seats | Check mail, acknowledge before working, surface a block the moment it happens, then report |
+| 5. Dispatch | lead | One note per seat carrying only that seat's row and material; every seat's replies are fetched again just before the dispatch, since one landing after the plan changes a row; the round's row in the register gets its dispatch time |
+| 6. Work | seats | The three moves below, then report |
 
 **The steps repeat inside a round.** Each report is collected and its findings reproduced, the operator
 decides what is fixed, and the lead re-dispatches; the loop runs until the close condition holds.
@@ -40,6 +40,24 @@ seat act.
 
 **A finding that touches a [control](../docs/control-layers.md) outranks everything else in the
 round.** Reproduce it before ranking it, because a finding is a claim.
+
+## A seat's moves
+
+Each seat runs three moves, in this order:
+
+1. **Check mail.** Read the newest note in place, on the channel, without copying it to the seat's
+   own branch.
+2. **Acknowledge before working.** One ack naming the round, its time read from the clock. The ack
+   turns "sent" into "landed", and its time minus the dispatch time is the mail latency.
+3. **Surface a block the moment it happens.** One stall note saying what is blocked and on whom,
+   then other work. A block that exists only on one screen is invisible to everyone else.
+
+**After its report, a seat sends nothing until the next note arrives, except a stall.** The lead
+merges in that window, and a push landing there moves a branch tip under an approved merge plan,
+which stops the merge and costs a second approval.
+
+**A seat with no task** sends one stall naming the lead when no note has arrived 30 minutes after
+the previous round's close, then waits.
 
 ## Reports and findings
 
@@ -60,9 +78,7 @@ the finding, and **the lead's grade stands**.
 | minor | Wrong only on unusual input that real use could still produce, with a small and visible consequence; or a gap a reader would trip on | Fixed before the close by default; the operator may accept it instead |
 | nit | Changes no real outcome: wording, a contrived input, or a test gap where the code is right | Never blocks a close; fixed by the lead or accepted, at the operator's choice. A lead's fix is listed in the next dispatch, so the verifier sees it; a fix made after the last report goes in the next round's dispatch, and that round's verifier checks it |
 
-A dispatch may set its own close condition, such as "the round closes when the next report has no
-finding above nit". When a grade is in doubt, the higher one stands until the lead has reproduced the
-finding.
+When a grade is in doubt, the higher one stands until the lead has reproduced the finding.
 
 ## Verification
 
@@ -83,8 +99,11 @@ Two clauses belong to the rule:
 ## Closing a round
 
 A round closes when every seat has reported or its **timebox** (the time a dispatch allows) has
-passed, **and no finding blocks it**: no major is open, and no minor is unfixed or unaccepted. Where a
-dispatch sets its own close condition, that condition adds to this one for a seat that reports. The
+passed, **and no finding blocks it**: no major is open, and no minor is unfixed or unaccepted.
+**By default a round closes at the first report with no finding above nit.** That report's nits go
+to a follow-up file the next plan lists, and no further report is dispatched; the operator may
+overturn the close. Where a dispatch sets its own close condition, that condition adds to this one
+for a seat that reports. The
 lead writes the round's row in the **register**: one table row per round, with its number, dispatch
 time, seats, task, state and result. **An unanswered seat is recorded as unanswered, not waited on**;
 its row carries into the next plan.
