@@ -19,6 +19,9 @@ skill lives in that skill's own `CHANGELOG.md`.
   which is fixed in the same pull request, from a finding about something outside it.
 - `docs/releasing.md` says that after the watch the shared branch is deleted and each change
   goes on a small branch cut from `main`.
+- `orchestration/rounds.md` closes a round by default at the first report with no finding above
+  nit, sends that report's nits to a follow-up file, and states a seat's three moves (check mail,
+  acknowledge, surface a block) and when a seat stays quiet.
 
 ### Removed
 
