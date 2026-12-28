@@ -25,3 +25,11 @@ updates:
       # Dependabot adds none, and this keeps its subjects consistent with
       # the rest of the history.
       prefix: "deps"
+    groups:
+      # init and analyze in codeql.yml must run at one version, or CodeQL
+      # stops with a configuration error, so a PR bumping only one of them
+      # fails (issues #203 and #207). upload-sarif in scorecard.yml joins the
+      # group so the three stay on one version.
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
