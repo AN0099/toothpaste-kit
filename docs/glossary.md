@@ -129,7 +129,7 @@ are in [`working-preferences`](../skills/working-preferences/SKILL.md).
 
 ## Q
 
-- **Question block**: up to three numbered questions, Q1 to Q3, that close a reply needing a decision, one per line, each ending with the codes it accepts. Alternatives are digits, `1` the recommendation; `f` always does what the question names, and `d` always stops. See [`working-preferences`](../skills/working-preferences/SKILL.md#questions-and-answers).
+- **Question block**: up to three questions, numbered from a running counter that cycles from Q1 through Q9, that close a reply needing a decision, one per line, each ending with the codes it accepts. Alternatives are digits, `1` the recommendation; `f` always does what the question names, and `d` always stops. See [`working-preferences`](../skills/working-preferences/SKILL.md#questions-and-answers).
 
 ## R
 

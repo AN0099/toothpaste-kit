@@ -34,7 +34,7 @@ infer the separators.
 | Questions and Answers form | **Live** | `working-preferences` |
 | `commands` index updated with codes | **Done** | `commands` |
 | `CHANGELOG.md` entry for the above | **Done** | both skills' `CHANGELOG.md` |
-| Q1-3 format compliance | **Resolved, see 5-2** | `working-preferences` `# Questions and Answers` |
+| Question block format compliance | **Resolved, see 5-2** | `working-preferences` `# Questions and Answers` |
 
 ## 3. The brevity code, and the constraint that shaped it
 

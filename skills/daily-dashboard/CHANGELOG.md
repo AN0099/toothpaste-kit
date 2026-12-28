@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## v6
+
+Phase 4 numbers questions from the running counter that `working-preferences` sets, in place of a
+fixed `Q1` to `Q3`, and the Scope Pointer drops the fixed range; the three-question ceiling
+remains. No other change to the procedure.
+
 ## v5
 
 Phase 4 asks at most three questions, `Q1` to `Q3`, as `working-preferences` sets, and the Scope

@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## v11
+
+Questions and Answers numbers questions from a running counter, `Q1` to `Q9` then back to `Q1`,
+with no punctuation after the number, and defines each digit alternative as a bullet indented
+three spaces with a blank line after the last alternative, as the example block now shows. A new
+number skips any still open, and the answer grammar's example matches the block. A carried question is
+written out in full. The readback example expands codes to their command words. "Never require a
+re-type" no longer asks the reply to name the standard form of an answer that departed from the
+grammar: the readback already shows the reading taken. No other change.
+
 ## v10
 
 The "X, not Y" prohibition is narrowed to the rhetorical form, where Y is a position nobody took; a
