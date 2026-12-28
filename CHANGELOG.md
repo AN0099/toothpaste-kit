@@ -34,6 +34,8 @@ skill lives in that skill's own `CHANGELOG.md`.
 - `orchestration/rounds.md` closes a round by default at the first report with no finding above
   nit, sends that report's nits to a follow-up file, and states a seat's three moves (check mail,
   acknowledge, surface a block) and when a seat stays quiet.
+- `docs/project-state.md` points a developer new to AI agents to `docs/primer.md`, and its Live
+  section names the four Claude Code hooks under `hooks/python/`.
 
 ### Removed
 

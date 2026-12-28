@@ -1,9 +1,9 @@
 # Project State
 
 Current status of toothpaste-kit. For what the project is and how to use it, start with
-`README.md`.
+`README.md`; a developer new to AI agents can start with `docs/primer.md`.
 
-Last updated 2026-12-22.
+Last updated 2026-12-28.
 
 ## Live
 
@@ -24,7 +24,9 @@ Three are procedures an agent may run on its own at a clean boundary: `orient`, 
 None sets `disable-model-invocation`, because each reads or records and none decides anything, and
 none satisfies `session-log` or `session-close`.
 
-`hooks/` carries `hookify` rule examples, inert where they sit. `scripts/` carries
+`hooks/` carries `hookify` rule examples, inert where they sit. `hooks/python/` carries four Claude
+Code hooks, `cite-check`, `nudge-check`, `time-check` and `cred-fetch-gate`, each with a
+`--selftest` that a gate runs. `scripts/` carries
 `link-skills.sh`, `reflow-md.py` with a fixture and `--selftest`, and `remote-level.sh`, the remote
 classifier `merge-proxy` runs, with its own `--selftest`, and `reorient`, the observing half of
 `orient`, whose `--selftest` runs it on `examples/workspace/`. `link-skills.sh`
