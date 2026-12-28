@@ -13,6 +13,9 @@ skill lives in that skill's own `CHANGELOG.md`.
 
 ### Changed
 
+- `working-preferences` numbers questions from a running counter, `Q1` to `Q9` then back to `Q1`,
+  writes digit alternatives as indented bullets, and no longer asks the reply to name the standard
+  form of an answer that departed from the grammar; `daily-dashboard` phase 4 follows it.
 - `orchestration/rounds.md` closes a round by default as soon as every seat has reported or timed
   out, no major is open and every minor is fixed or accepted, so an accepted minor no longer holds a
   round open and a seat still inside its timebox is not cut off. A dispatch's own close condition
