@@ -21,6 +21,14 @@ short, and add a line only when something goes wrong twice.
   result.
 - Two occurrences before a conclusion, including for a diagnosis.
 - Two document layers, never mixed in one file.
+- Describe people by their function, never by identity or biography. Check
+  each mention for identifying detail on its own and together with what the
+  files already hold, since details add up.
+- Sensitive files: after generating one, stop and wait for the user to
+  confirm explicitly that it may be deleted, then delete it. Never delete one
+  on the assumption that it was already saved elsewhere.
+- File names are lowercase by default; ALLCAPS only for a file a person must
+  notice, such as `README.md`.
 
 <!-- Add your own conventions below this line. -->
 
