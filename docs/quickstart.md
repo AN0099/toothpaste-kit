@@ -92,6 +92,9 @@ session where the others are: the session logs go in `.agents/context/`, and
 comments saying what goes in them, plus a starter task in
 `task-queue.json` to verify the files listed in `index.md` exist.
 
+The workspace is not a git repository, and the kit does not need it to
+be. To keep a history of your own files, run `git init` in it.
+
 To try a delegated first task, ask the agent to choose and report the
 first eligible task from `.agents/task-queue.json`. It takes the first
 `pending` task in file order assigned to it or with a null assignee.
@@ -108,8 +111,8 @@ for the entry fields and statuses.
 It prints its plan before writing anything; add `--dry-run` to see that
 plan without writing (docs/installing.md has the detail).
 
-**You should now see** the plan, then one `link` line per skill and a
-`skip` line for each optional skill, then a summary line ending
+**You should now see** the plan, then one `link` line per skill it installs and an
+`optional` line for each skill left out, then a summary line ending
 `0 skipped, into` and the workspace's `.claude/skills` path, and a last
 line saying the optional skills were not linked.
 
@@ -176,6 +179,9 @@ We decided to keep the workspace at ~/tpkit-workspace, outside the kit's
 clone, so that updating the kit never touches our own files.
 ```
 
+The agent may record the decision at once with the `jot` skill. That is
+expected: `session-log` then adds its own entry to the same file.
+
 In interactive Claude Code, type:
 
 ```text
@@ -210,8 +216,12 @@ claude -p --continue "/session-log" --permission-mode acceptEdits --add-dir ~/to
 
 `--add-dir` takes every word after it as a folder, so it comes last, after
 the quoted request. `acceptEdits` lets these sessions write files without
-asking, in the workspace and in the kit clone `--add-dir` adds. Afterwards,
-`git -C ~/toothpaste-kit status` should show the clone unchanged.
+asking, in the workspace and in the kit clone `--add-dir` adds.
+
+After the first `claude -p` command, check it as step 5 says: the agent names
+`.agents/context/` and `index.md`. After the last, run
+`git -C ~/toothpaste-kit status --short`; it should print nothing, since
+the sessions had no reason to change the clone.
 
 When the capture finishes, run
 `ls .agents/context` in a shell from the workspace root or ask the agent
@@ -219,7 +229,7 @@ to list it. In Claude Code you can type `! ls .agents/context` at the prompt.
 
 **You should now see** one file named `session-` followed by today's date
 and a short slug, ending `.md`. It holds an entry headed with the time,
-recording the decision you typed.
+recording the decision you typed, and may hold a `jot` entry before it.
 
 The skills ask for no em dash in what they write, and nothing enforces
 that yet: the installing guide's Hooks section installs the hook that does.

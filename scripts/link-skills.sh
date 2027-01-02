@@ -79,7 +79,7 @@ if [ "${1:-}" = --selftest ]; then
     left=0
     for name in $optional; do
         [ -d "$root/skills/$name" ] || bad "optional skill $name has no skills/ directory"
-        [ ! -e "$tmp/dest/$name" ] && grep -q "^skip  $name (optional" "$tmp/out1" && left=$((left + 1))
+        [ ! -e "$tmp/dest/$name" ] && grep -q "^optional  $name (left out" "$tmp/out1" && left=$((left + 1))
     done
     [ "$left" -eq "$n_opt" ] && ok "the $n_opt optional skills are left out and reported" || bad "$left of $n_opt optional skills left out and reported"
     if sh "$self" --all "$tmp/dest-all" > "$tmp/out-all" 2>&1; then
@@ -119,7 +119,7 @@ if [ "${1:-}" = --selftest ]; then
     rm -rf "$tmp/order-dest"
     sh "$self" "$tmp/order-dest" > "$tmp/out5" 2>&1 || true
     plan_line=$(grep -n '^Target directory:' "$tmp/out5" | head -1 | cut -d: -f1)
-    write_line=$(grep -nE '^(link|skip)  ' "$tmp/out5" | head -1 | cut -d: -f1)
+    write_line=$(grep -nE '^(link|skip|optional)  ' "$tmp/out5" | head -1 | cut -d: -f1)
     if [ -n "$plan_line" ] && [ -n "$write_line" ] && [ "$plan_line" -lt "$write_line" ]; then
         ok "the plan is printed before any link or skip line"
     else bad "the plan did not print before writing"; fi
@@ -182,7 +182,7 @@ for d in "$src"/*/; do
     name=$(basename "$d")
     target="$dest/$name"
     if is_optional "$name"; then
-        echo "  would skip  $name (optional; --all links it)"
+        echo "  optional    $name (left out; --all links it)"
         plan_optional=$((plan_optional + 1))
     elif omitted "$name"; then
         echo "  would omit  $name (--base)"
@@ -223,7 +223,7 @@ for d in "$src"/*/; do
     target="$dest/$name"
 
     if is_optional "$name"; then
-        echo "skip  $name (optional; --all links it)"
+        echo "optional  $name (left out; --all links it)"
         optional_n=$((optional_n + 1))
         continue
     fi
