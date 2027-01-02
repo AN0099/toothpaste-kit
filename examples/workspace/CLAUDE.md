@@ -5,7 +5,7 @@ short, and add a line only when something goes wrong twice.
 
 ## Where things are
 
-- The provenance layer is `.agents/context/`.
+- The provenance layer is `.agents/context/`; session logs go there.
 - The standing files are listed in `index.md`, in this directory, under
   "Ensure These are Up-to-Date". Paths in this workspace are written from
   this directory.
@@ -21,6 +21,8 @@ short, and add a line only when something goes wrong twice.
   result.
 - Two occurrences before a conclusion, including for a diagnosis.
 - Two document layers, never mixed in one file.
+- Record decisions and findings in this workspace's files, never only in
+  the harness's own memory: work not written here did not happen.
 - Describe people by their function, never by identity or biography. Check
   each mention for identifying detail on its own and together with what the
   files already hold, since details add up.
