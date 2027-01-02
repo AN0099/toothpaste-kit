@@ -23,18 +23,19 @@ happen.**
 ## 1. Check the prerequisites
 
 You need git, a POSIX shell on Linux, and an agent that can read and
-write files in the workspace. For the interactive Claude Code path, you
-also need a Claude account and Claude Code installed. Check with
-`claude --version`, and use the
-[Claude Code setup guide](https://code.claude.com/docs/en/setup) if the
-command is missing.
+write files in the workspace. For the Claude Code paths, you also need a
+Claude account and Claude Code installed; use the
+[Claude Code setup guide](https://code.claude.com/docs/en/setup) if
+`claude --version` fails. On another harness, leave that line out.
 
 ```sh
+claude --version
 git --version
 ls ~/toothpaste-kit ~/tpkit-workspace
 ```
 
-**You should now see** a git version number and
+**You should now see** a Claude Code version (unless you left that line
+out), a git version number and
 `No such file or directory` for both paths. If either path
 exists, stop: the steps below create both, and this page does not cover
 installing over an existing copy. If you already have a clone, or must work
@@ -50,8 +51,10 @@ git clone https://github.com/AN0099/toothpaste-kit.git ~/toothpaste-kit
 `~/toothpaste-kit/examples/workspace/` when you run:
 
 ```sh
-ls ~/toothpaste-kit/skills ~/toothpaste-kit/examples/workspace
+ls -A ~/toothpaste-kit/skills ~/toothpaste-kit/examples/workspace
 ```
+
+`-A` shows the hidden `.agents` folder in the example workspace.
 
 The clone is the kit. Your own work never goes inside it, so that updating
 the kit never touches your work.
@@ -116,11 +119,17 @@ skills. Each reads a lane-board tool that this kit does not yet ship, so
 the script links them only when given `--all`.
 
 Each skill is now a symlink into the clone, so updating the clone updates
-the skills.
+the skills. It also means the agent must be allowed to read the clone, not
+only the workspace: step 5 starts Claude Code with `--add-dir` for that
+reason, and another harness needs the same access to `~/toothpaste-kit`.
 
 ## 5. Load the workspace config
 
 Use the workspace from step 3 as the agent's working directory.
+
+Running Claude Code with no one at the prompt, as `claude -p`? Use
+[the subsection at the end of step 6](#claude-code-without-a-prompt-claude--p)
+for steps 5 and 6 instead.
 
 ### Other harnesses: Read the config explicitly
 
@@ -141,8 +150,12 @@ Claude Code loads the workspace's `CLAUDE.md` when started here.
 
 ```sh
 cd ~/tpkit-workspace
-claude
+claude --add-dir ~/toothpaste-kit
 ```
+
+Claude Code lets a session read only the folder it starts in and the
+folders added with `--add-dir`. Without it, every skill file is a link the
+session cannot follow, and the agent asks for approval at each read.
 
 If this is the first time Claude Code has run for your user account, it
 first asks you to choose a theme and to sign in; complete both. It then
@@ -178,7 +191,29 @@ Run session-log for the decision above. Read
 its capture procedure using the workspace config you loaded in step 5.
 ```
 
-That direct request is the invocation. When the capture finishes, run
+That direct request is the invocation.
+
+### Claude Code without a prompt (`claude -p`)
+
+A script, or anything else that runs Claude Code with no one at the
+prompt, cannot answer a permission prompt, so step 6's write is refused
+unless the session may edit files. Each `claude -p` call is also a new
+conversation unless given `--continue`. From the workspace, run steps 5
+and 6 as:
+
+```sh
+cd ~/tpkit-workspace
+claude -p "Read CLAUDE.md from the workspace root and follow it as the workspace configuration for this session. Tell me where session logs go and which file lists the standing files." --add-dir ~/toothpaste-kit
+claude -p --continue "We decided to keep the workspace at ~/tpkit-workspace, outside the kit's clone, so that updating the kit never touches our own files." --permission-mode acceptEdits --add-dir ~/toothpaste-kit
+claude -p --continue "/session-log" --permission-mode acceptEdits --add-dir ~/toothpaste-kit
+```
+
+`--add-dir` takes every word after it as a folder, so it comes last, after
+the quoted request. `acceptEdits` lets these sessions write files without
+asking, in the workspace and in the kit clone `--add-dir` adds. Afterwards,
+`git -C ~/toothpaste-kit status` should show the clone unchanged.
+
+When the capture finishes, run
 `ls .agents/context` in a shell from the workspace root or ask the agent
 to list it. In Claude Code you can type `! ls .agents/context` at the prompt.
 
